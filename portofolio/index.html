@@ -469,7 +469,7 @@ header.nav.stuck{
 .grp b{font-weight:500;color:var(--dim);letter-spacing:.16em;}
 .grp::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
 .todo{color:var(--pink);font-style:italic;opacity:.9;}
-.org-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;}
+.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;}
 .org-card{
   border:1px solid var(--line);border-radius:16px;overflow:hidden;
   background:linear-gradient(170deg,rgba(0,0,0,.035),rgba(0,0,0,.008));
@@ -1209,6 +1209,12 @@ header.nav.stuck{
 .preview{border-radius:var(--r)!important;background:var(--paper-2)!important;}
 .bcard{background:var(--paper-2)!important;}
 .card-thumb{border-radius:0!important;border-bottom:2px solid var(--ink)!important;}
+.org-card{
+  border:2px solid var(--ink)!important;border-radius:var(--r)!important;
+  background:var(--paper)!important;box-shadow:var(--sh-sm)!important;
+}
+.org-card:hover{box-shadow:var(--sh)!important;translate:-1px -1px;}
+#dtGal:empty{display:none;}
 
 /* --- tombol: menekan ke dalam saat disentuh --- */
 .btn{
@@ -1260,6 +1266,9 @@ h1,h2,h3,h4{font-weight:700!important;letter-spacing:-.025em!important;}
 #work .card:nth-child(1){--tc:var(--brick);--tc-t:#f4e5dd;}
 #work .card:nth-child(2){--tc:var(--olive);--tc-t:#e9ecdf;}
 #work .card:nth-child(3){--tc:var(--plum);--tc-t:#ece4ee;}
+#work .card:nth-child(4){--tc:var(--ochre);--tc-t:#f6ecdc;}
+#work .card:nth-child(5){--tc:var(--wine);--tc-t:#f2e3e7;}
+#work .card:nth-child(6){--tc:var(--brick);--tc-t:#f4e5dd;}
 #work .badge.hi{background:#e8d9a8!important;color:var(--ink)!important;border-color:var(--ink)!important;}
 .card-body h3{font-weight:700!important;}
 .sent-left{border-right:2px solid var(--ink)!important;}
@@ -1523,9 +1532,9 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
       </h1>
       <div class="role-line"><span id="typed"></span><span class="caret"></span></div>
       <p class="lede">
-        Saya <strong style="color:var(--txt);font-weight:550">Andi Ulia Rahman</strong>, bekerja di titik temu
-        statistika dan machine learning. Merapikan data yang berantakan, membangun model, lalu menyajikannya
-        jadi sesuatu yang bisa dipakai orang yang tidak punya waktu membaca tabel.
+        Saya <strong style="color:var(--txt);font-weight:550">Andi Ulia Rahman</strong>, sarjana statistika yang
+        sehari-hari mengolah data survei skala besar untuk OJK, LPS, dan BPKH. Membersihkan, memvalidasi,
+        lalu membaca polanya sampai jadi laporan yang dipakai orang mengambil keputusan.
       </p>
       <div class="hero-cta">
         <a href="#work" class="btn btn-primary">Lihat Karya Saya →</a>
@@ -1533,8 +1542,8 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
       </div>
       <div class="hero-stats">
         <div class="stat-chip"><b data-count="3.64">0,00</b><span>IPK / 4,00</span><i class="cum">Cumlaude</i></div>
-        <div class="stat-chip"><b data-count="4">0</b><span>Pengalaman Kerja</span></div>
-        <div class="stat-chip"><b data-count="3">0</b><span>Karya Data</span></div>
+        <div class="stat-chip"><b data-count="8">0</b><span>Proyek Survei</span></div>
+        <div class="stat-chip"><b data-count="3">0</b><span>Lembaga Nasional</span></div>
       </div>
     </div>
 
@@ -1645,15 +1654,15 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
       <div class="bcard b-stat rv d2">
         <div class="bt">Sekilas</div>
         <div class="row"><b data-count="3.64">0,00</b><span>IPK &middot; <i class="cum-t">Cumlaude</i></span></div>
-        <div class="row"><b data-count="4">0</b><span>Pengalaman</span></div>
-        <div class="row"><b data-count="3">0</b><span>Karya</span></div>
+        <div class="row"><b data-count="13">0</b><span>Pengalaman</span></div>
+        <div class="row"><b data-count="6">0</b><span>Organisasi</span></div>
       </div>
 
       <div class="bcard rv d3" style="display:flex;flex-direction:column;">
         <div class="bt">Perangkat</div>
         <div class="chips">
-          <span>Python</span><span>MySQL</span><span>scikit-learn</span><span>Prophet</span>
-          <span>Power BI</span><span>Tableau</span><span>R</span><span>SPSS</span><span>Excel</span>
+          <span>Python</span><span>SQL</span><span>R</span><span>Excel</span><span>SPSS</span>
+          <span>Minitab</span><span>Tableau</span><span>Prophet</span><span>scikit-learn</span>
         </div>
       </div>
 
@@ -1674,12 +1683,13 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
       <div>
         <div class="eyebrow">Karya</div>
         <h2 class="sec-title">Yang pernah saya <em>bangun</em></h2>
-        <p class="sec-sub">Dari forecasting operasional bandara sampai pelaporan data airside: mulai dari merapikan data mentah, membangun model, sampai menyajikannya.</p>
+        <p class="sec-sub">Delapan survei untuk OJK, LPS, dan BPKH, satu aplikasi peramalan bandara, dan dua magang. Semuanya dimulai dari hal yang sama: merapikan data mentah lebih dulu.</p>
       </div>
       <div class="filters" id="filters">
         <button class="on" data-f="all">Semua</button>
-        <button data-f="magang">Magang</button>
+        <button data-f="survei">Survei</button>
         <button data-f="proyek">Proyek</button>
+        <button data-f="magang">Magang</button>
       </div>
     </div>
 
@@ -1708,6 +1718,99 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
         </div>
       </article>
 
+      <article class="card rv d2" data-cat="survei">
+        <div class="card-thumb">
+          <span class="badge">Survei</span>
+          <svg viewBox="0 0 300 152">
+            <rect x="36" y="34" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="70" y="34" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="104" y="34" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="138" y="34" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="172" y="34" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="206" y="34" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="240" y="34" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="274" y="34" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="36" y="58" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="70" y="58" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="104" y="58" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="138" y="58" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="172" y="58" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="206" y="58" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="240" y="58" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="274" y="58" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="36" y="82" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="70" y="82" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="104" y="82" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="138" y="82" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="172" y="82" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="206" y="82" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="240" y="82" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="274" y="82" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="36" y="106" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="70" y="106" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="104" y="106" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="138" y="106" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <rect x="172" y="106" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="206" y="106" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="240" y="106" width="26" height="16" rx="3" fill="#0066cc" opacity=".15"/>
+            <rect x="274" y="106" width="26" height="16" rx="3" fill="#0071e3" opacity=".9"/>
+            <path d="M214,116 l10,10 l20,-24" fill="none" stroke="#0071e3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Survei Kepuasan Stakeholder OJK 2026</h3>
+          <p>Tim pengolahan dan analisis data untuk survei kepuasan pemangku kepentingan Otoritas Jasa Keuangan. Dataset skala besar dibersihkan, divalidasi, dan distandarkan lebih dulu, baru dianalisis secara statistik dan deskriptif sebagai dasar laporan evaluasi OJK.</p>
+          <div class="tags"><span>Data Cleaning</span><span>Validasi</span><span>Analisis Statistik</span></div>
+        </div>
+      </article>
+
+      <article class="card rv d3" data-cat="survei">
+        <div class="card-thumb">
+          <span class="badge">Survei</span>
+          <svg viewBox="0 0 300 152">
+            <line x1="150" y1="24" x2="150" y2="132" stroke="rgba(0,0,0,.14)" stroke-dasharray="4 5"/>
+            <line x1="28" y1="120" x2="272" y2="120" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/>
+            <rect x="44" y="86" width="12" height="34" rx="3" fill="#0066cc" opacity="0.45"/>
+            <rect x="61" y="68" width="12" height="52" rx="3" fill="#0066cc" opacity="0.55"/>
+            <rect x="78" y="76" width="12" height="44" rx="3" fill="#0066cc" opacity="0.65"/>
+            <rect x="95" y="54" width="12" height="66" rx="3" fill="#0066cc" opacity="0.75"/>
+            <rect x="112" y="62" width="12" height="58" rx="3" fill="#0066cc" opacity="0.85"/>
+            <rect x="176" y="72" width="12" height="48" rx="3" fill="#0066cc" opacity="0.45"/>
+            <rect x="193" y="82" width="12" height="38" rx="3" fill="#0066cc" opacity="0.55"/>
+            <rect x="210" y="58" width="12" height="62" rx="3" fill="#0066cc" opacity="0.65"/>
+            <rect x="227" y="70" width="12" height="50" rx="3" fill="#0066cc" opacity="0.75"/>
+            <rect x="244" y="50" width="12" height="70" rx="3" fill="#0066cc" opacity="0.85"/>
+            <text x="85" y="140" font-family="Inter,sans-serif" font-size="9" fill="#5c5c63" text-anchor="middle" letter-spacing="1">Q3</text>
+            <text x="217" y="140" font-family="Inter,sans-serif" font-size="9" fill="#5c5c63" text-anchor="middle" letter-spacing="1">Q4</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Survei Kepercayaan Deposan (SKD) LPS 2026</h3>
+          <p>Dua gelombang survei Lembaga Penjamin Simpanan, Q3 dan Q4 2026, di Jawa Tengah dan DIY. Mulai dari perekrutan dan penyaringan responden deposan, wawancara terstruktur, sampai validasi kiriman lapangan agar kuota sampel terpenuhi tanpa mengorbankan integritas data.</p>
+          <div class="tags"><span>Survei Lapangan</span><span>Validasi Data</span><span>LPS</span></div>
+        </div>
+      </article>
+
+      <article class="card rv d1" data-cat="survei">
+        <div class="card-thumb">
+          <span class="badge">Survei</span>
+          <svg viewBox="0 0 300 152">
+            <circle cx="150" cy="74" r="40" fill="none" stroke="#0066cc" stroke-width="16" opacity=".16"/>
+            <circle cx="150" cy="74" r="40" fill="none" stroke="#0071e3" stroke-width="16"
+                    stroke-dasharray="113 252" stroke-linecap="butt" transform="rotate(-90 150 74)"/>
+            <circle cx="150" cy="74" r="40" fill="none" stroke="#0066cc" stroke-width="16"
+                    stroke-dasharray="50 252" stroke-dashoffset="-118" transform="rotate(-90 150 74)" opacity=".55"/>
+            <circle cx="150" cy="74" r="40" fill="none" stroke="#0066cc" stroke-width="16"
+                    stroke-dasharray="38 252" stroke-dashoffset="-173" transform="rotate(-90 150 74)" opacity=".3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Survei Layanan Keuangan Haji BPKH 2026</h3>
+          <p>Enumerator sekaligus analis data di Embarkasi Pondok Gede, Jakarta. Mewawancarai calon jemaah haji untuk mengumpulkan data layanan keuangan haji, lalu mengolah dan menganalisisnya menjadi masukan perbaikan layanan.</p>
+          <div class="tags"><span>Wawancara</span><span>Analisis Data</span><span>BPKH</span></div>
+        </div>
+      </article>
+
       <article class="card rv d2" data-cat="magang">
         <div class="card-thumb">
           <span class="badge">Magang</span>
@@ -1725,9 +1828,9 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
           </svg>
         </div>
         <div class="card-body">
-          <h3>Analisis Data Bisnis &amp; Rekomendasi Strategi</h3>
-          <p>Magang di divisi Business Development PT Solusi 247. Merapikan data klien dan penjualan yang tersebar di banyak file, mencari pola yang menentukan, lalu menyusun rekomendasi yang dipakai tim.</p>
-          <div class="tags"><span>Excel</span><span>SQL</span><span>Business Analysis</span></div>
+          <h3>Regresi Data Panel: Berita Makro &amp; Harga Aset</h3>
+          <p>Magang di divisi Business Development PT Solusi 247. Menerapkan regresi data panel untuk mengukur dampak berita ekonomi makro dan mikro Amerika terhadap harga saham, Bitcoin, dan emas, mulai dari pengumpulan data sampai penyusunan insight bisnis.</p>
+          <div class="tags"><span>Panel Data</span><span>Regresi</span><span>Time Series</span></div>
         </div>
       </article>
 
@@ -1754,7 +1857,7 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
         </div>
         <div class="card-body">
           <h3>Apron Movement Control: Data Operasi Airside</h3>
-          <p>Internship di PT Angkasa Pura Indonesia (InJourney), YIA, Department Operasional Airside. Mengawasi pergerakan pesawat, kendaraan, dan personel di apron, sekaligus data entry penerbangan harian.</p>
+          <p>Internship di PT Angkasa Pura Indonesia (InJourney), YIA, Department Operasional Airside. Mengawasi pergerakan pesawat, kendaraan, dan personel di apron, sekaligus mencatat data penerbangan harian untuk pelaporan lalu lintas airside.</p>
           <div class="tags"><span>Data Operasional</span><span>Data Entry</span><span>Reporting</span></div>
         </div>
       </article>
@@ -1819,27 +1922,114 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
 
     <!-- ---------- 02 · PENGALAMAN KERJA ---------- -->
     <div class="grp rv"><span>02</span><b>Pengalaman Kerja</b></div>
-    <div class="tl">
+<div class="tl">
 
       <div class="tl-item rv d1">
         <div>
-          <div class="tl-when">MAGANG &middot; BUSINESS DEVELOPMENT</div>
-          <h3>PT Solusi 247</h3>
-          <div class="where">Divisi Business Development &middot; 2025</div>
-          <p>Mengolah data klien dan penjualan untuk mendukung penyusunan strategi. Bagian yang paling saya nikmati: mengubah tabel yang membosankan menjadi rekomendasi yang bisa dieksekusi.</p>
-          <button class="dt-btn" data-detail="solusi247">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="tl-when">FEB 2026 – SEKARANG</div>
+          <h3>Project Assistant, UNS Fintech Center</h3>
+          <div class="where">UNS Fintech Center &middot; Surakarta</div>
+          <p>Menjalankan survei untuk proyek fintech dan inklusi keuangan: menyiapkan deployment, mengoordinasikan responden, lalu membersihkan dan menganalisis datanya menjadi laporan riset terstruktur.</p>
+          <button class="dt-btn" data-detail="fintechcenter">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <figure class="ph" data-cap="Tim Business Development &middot; PT Solusi 247">
-          <img src="../assets/photos/solusi247-1.jpg" alt="Dokumentasi magang PT Solusi 247" loading="lazy" width="800" height="600" />
-          <div class="ph-empty">
-            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>
-            <span>solusi247-1.jpg</span>
-          </div>
-          <figcaption class="ph-cap">Tim Business Development &middot; PT Solusi 247</figcaption>
+        <figure class="ph" data-cap="UNS Fintech Center">
+          <img src="../assets/photos/fintechcenter-1.jpg" alt="Dokumentasi UNS Fintech Center" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>fintechcenter-1.jpg</span></div>
+          <figcaption class="ph-cap">UNS Fintech Center</figcaption>
         </figure>
       </div>
 
       <div class="tl-item rv d2">
+        <div>
+          <div class="tl-when">AGU – DES 2026</div>
+          <h3>Survei Kepuasan Stakeholder OJK 2026</h3>
+          <div class="where">Tim Pengolahan &amp; Analisis Data &middot; Otoritas Jasa Keuangan (OJK)</div>
+          <p>Membersihkan, memvalidasi, dan menata dataset survei kepuasan pemangku kepentingan skala besar, lalu menganalisisnya secara statistik dan deskriptif untuk laporan evaluasi OJK.</p>
+          <button class="dt-btn" data-detail="ojk2026">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="ph" data-cap="Survei OJK 2026">
+          <img src="../assets/photos/ojk2026-1.jpg" alt="Dokumentasi Survei OJK 2026" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>ojk2026-1.jpg</span></div>
+          <figcaption class="ph-cap">Survei OJK 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="tl-item rv d3">
+        <div>
+          <div class="tl-when">OKT – DES 2026</div>
+          <h3>Survei Kepercayaan Deposan (SKD) LPS &mdash; Q4 2026</h3>
+          <div class="where">Survey Enumerator &middot; Lembaga Penjamin Simpanan (LPS) &middot; Jawa Tengah &amp; DIY</div>
+          <p>Merekrut, menyaring, dan mewawancarai responden deposan untuk gelombang Q4 2026, lalu memvalidasi kiriman lapangan agar kuota dan integritas data tetap terjaga.</p>
+          <button class="dt-btn" data-detail="lpsq4">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="ph" data-cap="SKD LPS Q4 2026">
+          <img src="../assets/photos/lpsq4-1.jpg" alt="Dokumentasi SKD LPS Q4 2026" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>lpsq4-1.jpg</span></div>
+          <figcaption class="ph-cap">SKD LPS Q4 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="tl-item rv d4">
+        <div>
+          <div class="tl-when">JUL – AGU 2026</div>
+          <h3>Survei Kepercayaan Deposan (SKD) LPS &mdash; Q3 2026</h3>
+          <div class="where">Survey Enumerator &middot; Lembaga Penjamin Simpanan (LPS) &middot; Jawa Tengah &amp; DIY</div>
+          <p>Mengoordinasikan penjangkauan responden dan pengumpulan data terstruktur di Jawa Tengah dan DIY, memenuhi seluruh target sampel regional tepat waktu.</p>
+          <button class="dt-btn" data-detail="lpsq3">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="ph" data-cap="SKD LPS Q3 2026">
+          <img src="../assets/photos/lpsq3-1.jpg" alt="Dokumentasi SKD LPS Q3 2026" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>lpsq3-1.jpg</span></div>
+          <figcaption class="ph-cap">SKD LPS Q3 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="tl-item rv d1">
+        <div>
+          <div class="tl-when">APR – OKT 2026</div>
+          <h3>Survei Layanan Keuangan Haji BPKH 2026</h3>
+          <div class="where">Enumerator &amp; Data Analyst &middot; BPKH &middot; Embarkasi Pondok Gede, Jakarta</div>
+          <p>Mewawancarai calon jemaah haji di Embarkasi Pondok Gede, lalu mengolah dan menganalisis datanya menjadi masukan perbaikan layanan keuangan haji.</p>
+          <button class="dt-btn" data-detail="bpkh">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="ph" data-cap="Survei BPKH 2026">
+          <img src="../assets/photos/bpkh-1.jpg" alt="Dokumentasi Survei BPKH 2026" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>bpkh-1.jpg</span></div>
+          <figcaption class="ph-cap">Survei BPKH 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="tl-item rv d2">
+        <div>
+          <div class="tl-when">NOV 2025 – FEB 2026</div>
+          <h3>Survei Kepuasan Stakeholder OJK 2025</h3>
+          <div class="where">Enumerator &middot; Otoritas Jasa Keuangan (OJK)</div>
+          <p>Menjangkau responden dan menyebarkan survei digital, menjaga kelengkapan data lewat penyaringan responden dan pelacakan kiriman.</p>
+          <button class="dt-btn" data-detail="ojk2025">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="ph" data-cap="Survei OJK 2025">
+          <img src="../assets/photos/ojk2025-1.jpg" alt="Dokumentasi Survei OJK 2025" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>ojk2025-1.jpg</span></div>
+          <figcaption class="ph-cap">Survei OJK 2025</figcaption>
+        </figure>
+      </div>
+
+      <div class="tl-item rv d3">
+        <div>
+          <div class="tl-when">FEB – JUL 2025</div>
+          <h3>PT Solusi 247</h3>
+          <div class="where">Divisi Business Development &middot; Surakarta</div>
+          <p>Menerapkan regresi data panel untuk mengukur dampak berita makro dan mikro Amerika terhadap harga saham, Bitcoin, dan emas. Bagian yang paling saya nikmati: mengubah tabel yang membosankan menjadi rekomendasi yang bisa dieksekusi.</p>
+          <button class="dt-btn" data-detail="solusi247">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="ph" data-cap="PT Solusi 247">
+          <img src="../assets/photos/solusi247-1.jpg" alt="Dokumentasi PT Solusi 247" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>solusi247-1.jpg</span></div>
+          <figcaption class="ph-cap">PT Solusi 247</figcaption>
+        </figure>
+      </div>
+
+      <div class="tl-item rv d4">
         <div>
           <div class="tl-when">DES 2024 – FEB 2025</div>
           <h3>Internship: Apron Movement Control</h3>
@@ -1847,17 +2037,14 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
           <p>Mengawasi pergerakan pesawat, kendaraan, dan personel di apron, serta melakukan data entry penerbangan. Di sini saya belajar bahwa data di lapangan jarang rapi, dan justru di situ pekerjaan analis paling terasa.</p>
           <button class="dt-btn" data-detail="apron">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <figure class="ph" data-cap="Apron Movement Control &middot; YIA">
-          <img src="../assets/photos/apron-1.jpg" alt="Dokumentasi magang Apron Movement Control di YIA" loading="lazy" width="800" height="600" />
-          <div class="ph-empty">
-            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>
-            <span>apron-1.jpg</span>
-          </div>
-          <figcaption class="ph-cap">Apron Movement Control &middot; YIA</figcaption>
+        <figure class="ph" data-cap="Apron Movement Control">
+          <img src="../assets/photos/apron-1.jpg" alt="Dokumentasi Apron Movement Control" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>apron-1.jpg</span></div>
+          <figcaption class="ph-cap">Apron Movement Control</figcaption>
         </figure>
       </div>
 
-      <div class="tl-item rv d3">
+      <div class="tl-item rv d1">
         <div>
           <div class="tl-when">AGU – DES 2024</div>
           <h3>Asisten Dosen</h3>
@@ -1865,17 +2052,14 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
           <p>Mengoreksi tugas, proyek, dan ujian mahasiswa sesuai pedoman. Mengajar ulang statistik memaksa saya memahami dasarnya, bukan sekadar menghafal rumus.</p>
           <button class="dt-btn" data-detail="asdos">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <figure class="ph" data-cap="Asisten Dosen &middot; UNS">
-          <img src="../assets/photos/asdos-1.jpg" alt="Dokumentasi sebagai asisten dosen" loading="lazy" width="800" height="600" />
-          <div class="ph-empty">
-            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>
-            <span>asdos-1.jpg</span>
-          </div>
-          <figcaption class="ph-cap">Asisten Dosen &middot; UNS</figcaption>
+        <figure class="ph" data-cap="Asisten Dosen UNS">
+          <img src="../assets/photos/asdos-1.jpg" alt="Dokumentasi Asisten Dosen UNS" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>asdos-1.jpg</span></div>
+          <figcaption class="ph-cap">Asisten Dosen UNS</figcaption>
         </figure>
       </div>
 
-      <div class="tl-item rv d4">
+      <div class="tl-item rv d2">
         <div>
           <div class="tl-when">JAN – JUL 2024</div>
           <h3>Surveyor</h3>
@@ -1883,13 +2067,10 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
           <p>Menjalankan survei aspirasi masyarakat Solo Raya sebagai masukan bagi Kepala Daerah. Pengalaman pertama saya merancang instrumen dan berhadapan langsung dengan responden.</p>
           <button class="dt-btn" data-detail="surveyor">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <figure class="ph" data-cap="Survei lapangan &middot; Solo Raya">
-          <img src="../assets/photos/surveyor-1.jpg" alt="Dokumentasi survei lapangan" loading="lazy" width="800" height="600" />
-          <div class="ph-empty">
-            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>
-            <span>surveyor-1.jpg</span>
-          </div>
-          <figcaption class="ph-cap">Survei lapangan &middot; Solo Raya</figcaption>
+        <figure class="ph" data-cap="Survei lapangan Solo Raya">
+          <img src="../assets/photos/surveyor-1.jpg" alt="Dokumentasi Survei lapangan Solo Raya" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>surveyor-1.jpg</span></div>
+          <figcaption class="ph-cap">Survei lapangan Solo Raya</figcaption>
         </figure>
       </div>
 
@@ -1941,6 +2122,34 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
       </div>
 
       <div class="org-card rv d4">
+        <figure class="ph" data-cap="Siap Siaga Bencana (SSB)">
+          <img src="../assets/photos/ssb-1.jpg" alt="Dokumentasi Siap Siaga Bencana (SSB)" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>ssb-1.jpg</span></div>
+          <figcaption class="ph-cap">Siap Siaga Bencana (SSB)</figcaption>
+        </figure>
+        <div class="org-body">
+          <h4>Siap Siaga Bencana (SSB)</h4>
+          <div class="role">Staf Logistik</div>
+          <div class="when">AGU – SEP 2023</div>
+          <button class="dt-btn" data-detail="ssb">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="org-card rv d1">
+        <figure class="ph" data-cap="Gebyar Seni Statistika">
+          <img src="../assets/photos/gebyar-1.jpg" alt="Dokumentasi Gebyar Seni Statistika" loading="lazy" width="800" height="600" />
+          <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>gebyar-1.jpg</span></div>
+          <figcaption class="ph-cap">Gebyar Seni Statistika</figcaption>
+        </figure>
+        <div class="org-body">
+          <h4>Gebyar Seni Statistika</h4>
+          <div class="role">Koordinator Media</div>
+          <div class="when">SEP – NOV 2022</div>
+          <button class="dt-btn" data-detail="gebyar">Lihat detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="org-card rv d4">
         <figure class="ph" data-cap="Envilm Production">
           <img src="../assets/photos/envilm-1.jpg" alt="Dokumentasi Envilm Production" loading="lazy" width="800" height="600" />
           <div class="ph-empty"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.4-2h5.2L16 6"/></svg><span>envilm-1.jpg</span></div>
@@ -1963,7 +2172,7 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
     <div class="contact-box rv">
       <div class="eyebrow" style="justify-content:center;">Kontak</div>
       <h2>Punya data yang<br><em>butuh cerita?</em></h2>
-      <p>Tertarik kolaborasi? Saya terbuka untuk posisi Data &amp; Business Analyst atau proyek analisis lepas. Bebas mau ngobrolin peluang kerja atau sekadar sapa via WA/Email.</p>
+      <p>Saya terbuka untuk posisi Data Analyst, Data Engineer, atau Business Analyst, terutama di sektor keuangan dan riset. Bebas mau ngobrolin peluang kerja atau sekadar sapa lewat WA atau email.</p>
       <div class="contact-links">
         <a href="mailto:andiuliarahman@gmail.com" class="btn btn-primary">Kirim Email →</a>
         <a href="https://wa.me/6282285103001" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp</a>
@@ -2021,7 +2230,7 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
 <footer>
   <div class="wrap foot-inner">
     <span>© <span id="year">2026</span> Andi Ulia Rahman. Dibangun dengan tangan, bukan template.</span>
-    <span style="font-family:'SF Pro Text','Inter',-apple-system,sans-serif;font-size:10.5px;">Statistics · Machine Learning · Data</span>
+    <span style="font-family:'SF Pro Text','Inter',-apple-system,sans-serif;font-size:10.5px;">Statistika · Data Survei · Peramalan</span>
   </div>
 </footer>
 
@@ -2613,7 +2822,7 @@ $$('.bcard').forEach(card=>{
 
   const D = {
     kampus:{
-      when:'2022 – 2026 &middot; PENDIDIKAN',
+      when:'AGU 2022 – JUN 2026 &middot; PENDIDIKAN',
       title:'S1 Statistika, Universitas Sebelas Maret',
       where:'Surakarta &middot; IPK 3,64 / 4,00 &middot; cumlaude &middot; lulus 2026',
       intro:'Sarjana Statistika di UNS dengan IPK 3,64 dari 4,00 dan predikat cumlaude. Fokus yang paling saya tekuni: pemodelan statistik dan penerapannya untuk peramalan.',
@@ -2624,8 +2833,9 @@ $$('.bcard').forEach(card=>{
           'Pengolahan data dengan Python, R, SQL, SPSS, dan Minitab.'
         ]},
         {h:'Bukti di luar kelas', items:[
-          'Membangun web peramalan jumlah penumpang, traffic, dan cargo Bandara Yogyakarta International Airport memakai Prophet.',
-          'Menjadi asisten dosen untuk empat mata kuliah statistika dan kalkulus.'
+          'Juara tingkat nasional di dua kompetisi investasi saham.',
+          'Asisten dosen untuk empat mata kuliah: Metode Peramalan, Kalkulus 1, Kalkulus Peubah Banyak, dan Probabilitas.',
+          'Membangun web peramalan jumlah penumpang, traffic, dan cargo Bandara Yogyakarta International Airport memakai Prophet.'
         ]}
       ],
       photos:[['kampus-1.jpg','Gedung FMIPA UNS'],['kampus-2.jpg','Suasana kampus'],['kampus-3.jpg','Kegiatan akademik']]
@@ -2778,6 +2988,142 @@ $$('.bcard').forEach(card=>{
         ]}
       ],
       photos:[['envilm-1.jpg','Envilm Production'],['envilm-2.jpg','Produksi film'],['envilm-3.jpg','Di balik layar']]
+    },
+    fintechcenter:{
+      when:'FEB 2026 – SEKARANG &middot; PROJECT ASSISTANT',
+      title:'UNS Fintech Center',
+      where:'Surakarta &middot; pusat riset fintech dan inklusi keuangan UNS',
+      intro:'Project Assistant untuk proyek riset fintech dan inklusi keuangan. Peran saya ada di dua ujung sekaligus: menjalankan survei di lapangan, lalu mengolah datanya sampai jadi laporan.',
+      blocks:[
+        {h:'Yang saya kerjakan', items:[
+          'Menyiapkan deployment survei, mengoordinasikan responden, dan mengumpulkan data untuk proyek fintech serta inklusi keuangan.',
+          'Membersihkan, mengolah, dan menganalisis dataset survei sampai menjadi laporan riset terstruktur.',
+          'Bekerja bersama peneliti menjaga akurasi data dan ketepatan jadwal keluaran proyek.'
+        ]},
+        {h:'Proyek yang saya tangani', items:[
+          'Survei Literasi Keuangan, Literasi Digital, Adopsi AI, dan Kesiapan Ekspor UKM.',
+          'Survei Adopsi Digital Usaha Ultra Mikro, Mikro, Kecil, dan Menengah 2026.',
+          'Survei Penelitian Fintech Adoption dan Eco-Innovation.'
+        ]}
+      ],
+      photos:[]
+    },
+    ojk2026:{
+      when:'AGU – DES 2026 &middot; PENGOLAHAN &amp; ANALISIS DATA',
+      title:'Survei Kepuasan Stakeholder OJK 2026',
+      where:'Otoritas Jasa Keuangan (OJK) &middot; Tim Pengolahan &amp; Analisis Data',
+      intro:'Survei kepuasan pemangku kepentingan Otoritas Jasa Keuangan, salah satu survei tahunan yang menjadi dasar evaluasi kinerja lembaga.',
+      blocks:[
+        {h:'Yang saya kerjakan', items:[
+          'Membersihkan, memvalidasi, dan menata dataset survei skala besar agar akurat dan konsisten.',
+          'Menjalankan analisis statistik dan deskriptif untuk menarik insight kinerja kunci.',
+          'Menyiapkan bahan yang masuk ke laporan evaluasi pemangku kepentingan OJK.'
+        ]},
+        {h:'Kenapa ini penting', items:[
+          'Satu dataset dipakai untuk menilai hubungan lembaga dengan pemangku kepentingannya, jadi kesalahan kecil di tahap pembersihan bukan sekadar angka salah, tapi kesimpulan yang salah.'
+        ]}
+      ],
+      photos:[]
+    },
+    lpsq4:{
+      when:'OKT – DES 2026 &middot; SURVEY ENUMERATOR',
+      title:'Survei Kepercayaan Deposan (SKD) LPS &mdash; Q4 2026',
+      where:'Lembaga Penjamin Simpanan (LPS) &middot; Jawa Tengah &amp; DIY',
+      intro:'Gelombang keempat 2026 dari Survei Kepercayaan Deposan, survei yang mengukur keyakinan masyarakat terhadap simpanan mereka di bank.',
+      blocks:[
+        {h:'Yang saya kerjakan', items:[
+          'Merekrut, menyaring, dan mewawancarai responden deposan di Jawa Tengah dan Yogyakarta.',
+          'Memvalidasi kiriman survei lapangan sebelum masuk ke dataset.',
+          'Menjaga akurasi, kelengkapan, dan ketepatan waktu pemenuhan kuota bersama tim peneliti.'
+        ]},
+        {h:'Yang saya pelajari', items:[
+          'Kualitas data nasional ditentukan oleh percakapan lima menit di depan responden. Tidak ada analisis yang bisa menyelamatkan wawancara yang dikerjakan asal-asalan.'
+        ]}
+      ],
+      photos:[]
+    },
+    lpsq3:{
+      when:'JUL – AGU 2026 &middot; SURVEY ENUMERATOR',
+      title:'Survei Kepercayaan Deposan (SKD) LPS &mdash; Q3 2026',
+      where:'Lembaga Penjamin Simpanan (LPS) &middot; Jawa Tengah &amp; DIY',
+      intro:'Gelombang ketiga 2026 dari Survei Kepercayaan Deposan LPS, dikerjakan di Jawa Tengah dan DIY.',
+      blocks:[
+        {h:'Yang saya kerjakan', items:[
+          'Mengoordinasikan penjangkauan responden dan pengumpulan data terstruktur di dua provinsi.',
+          'Menjaga integritas dataset lewat penyaringan responden dan protokol validasi lapangan.',
+          'Memenuhi seluruh target sampel regional sesuai jadwal.'
+        ]},
+        {h:'Yang saya pelajari', items:[
+          'Menjaga kuota sambil menjaga kualitas adalah dua hal yang sering bertabrakan. Yang menyelesaikannya bukan kerja lebih cepat, tapi alur kerja yang rapi sejak awal.'
+        ]}
+      ],
+      photos:[]
+    },
+    bpkh:{
+      when:'APR – OKT 2026 &middot; ENUMERATOR &amp; DATA ANALYST',
+      title:'Survei Layanan Keuangan Haji BPKH 2026',
+      where:'Badan Pengelola Keuangan Haji (BPKH) &middot; Embarkasi Pondok Gede, Jakarta',
+      intro:'Survei layanan keuangan haji yang dikerjakan langsung di Embarkasi Pondok Gede, tempat calon jemaah haji berkumpul sebelum berangkat.',
+      blocks:[
+        {h:'Yang saya kerjakan', items:[
+          'Menyaring dan mewawancarai calon jemaah haji untuk mengumpulkan data survei offline berkualitas.',
+          'Membersihkan, mengolah, dan menganalisis dataset hasil survei.',
+          'Menyusun insight yang bisa dipakai untuk perbaikan layanan keuangan haji.'
+        ]},
+        {h:'Yang saya pelajari', items:[
+          'Responden di sini bukan sampel acak yang netral: mereka sedang menunggu keberangkatan, dan cara bertanya sangat memengaruhi jawaban. Instrumen yang baik harus mempertimbangkan situasi itu.'
+        ]}
+      ],
+      photos:[]
+    },
+    ojk2025:{
+      when:'NOV 2025 – FEB 2026 &middot; ENUMERATOR',
+      title:'Survei Kepuasan Stakeholder OJK 2025',
+      where:'Otoritas Jasa Keuangan (OJK)',
+      intro:'Edisi 2025 dari survei kepuasan pemangku kepentingan OJK, dikerjakan secara digital.',
+      blocks:[
+        {h:'Yang saya kerjakan', items:[
+          'Mengoordinasikan penjangkauan dan menyebarkan survei digital ke responden di wilayah penelitian.',
+          'Menjaga akurasi dan kelengkapan dengan menyaring responden, melacak kiriman, dan memvalidasi jawaban.',
+          'Bekerja bersama tim peneliti memenuhi target respons sesuai jadwal.'
+        ]},
+        {h:'Yang saya pelajari', items:[
+          'Survei digital terlihat mudah karena tidak ada kertas, padahal tantangannya pindah ke tempat lain: memastikan yang mengisi benar-benar orang yang dituju.'
+        ]}
+      ],
+      photos:[]
+    },
+    ssb:{
+      when:'AGU – SEP 2023 &middot; STAF LOGISTIK',
+      title:'Siap Siaga Bencana (SSB)',
+      where:'Surakarta',
+      intro:'Unit kesiapsiagaan bencana tingkat fakultas, bertugas menyiapkan kebutuhan operasional saat kegiatan dan simulasi.',
+      blocks:[
+        {h:'Yang saya kerjakan', items:[
+          'Menyiapkan dan mendata perlengkapan logistik untuk kegiatan serta simulasi kebencanaan.',
+          'Menjaga ketersediaan dan kondisi barang sebelum dan sesudah kegiatan.'
+        ]},
+        {h:'Yang saya pelajari', items:[
+          'Pencatatan stok yang rapi terasa membosankan sampai suatu hari barang benar-benar dibutuhkan dan tidak ada waktu untuk mencari.'
+        ]}
+      ],
+      photos:[]
+    },
+    gebyar:{
+      when:'SEP – NOV 2022 &middot; KOORDINATOR MEDIA',
+      title:'Gebyar Seni Statistika',
+      where:'Surakarta',
+      intro:'Pentas seni tahunan mahasiswa Statistika UNS. Ini kepanitiaan pertama saya di bangku kuliah.',
+      blocks:[
+        {h:'Yang saya kerjakan', items:[
+          'Mengoordinasikan kebutuhan media dan publikasi acara.',
+          'Menyiapkan materi visual untuk rangkaian acara.'
+        ]},
+        {h:'Yang saya pelajari', items:[
+          'Menjadi koordinator di tahun pertama berarti belajar memimpin orang yang lebih senior tanpa kehilangan rasa hormat.'
+        ]}
+      ],
+      photos:[]
     }
   };
 
@@ -2798,7 +3144,7 @@ $$('.bcard').forEach(card=>{
             + '</ul></div>';
     });
     $('#dtBody').innerHTML = body;
-    $('#dtGal').innerHTML = '<div class="dt-gal-lbl">Dokumentasi</div>'
+    $('#dtGal').innerHTML = !d.photos.length ? '' : '<div class="dt-gal-lbl">Dokumentasi</div>'
       + d.photos.map(function(ph){
           return '<figure class="ph" data-cap="' + ph[1] + '">'
             + '<img src="../assets/photos/' + ph[0] + '" alt="' + ph[1] + '" loading="lazy" width="800" height="600" />'
