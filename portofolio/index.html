@@ -23,6 +23,9 @@
 <meta name="twitter:description" content="Membedakan pola nyata dari kebetulan." />
 <meta name="twitter:image" content="https://andiulia.my.id/assets/img/og-cover.png" />
 <link rel="canonical" href="https://andiulia.my.id/portofolio/" />
+<link rel="alternate" hreflang="id" href="https://andiulia.my.id/portofolio/" />
+<link rel="alternate" hreflang="en" href="https://andiulia.my.id/portofolio/en/" />
+<link rel="alternate" hreflang="x-default" href="https://andiulia.my.id/portofolio/" />
 <link rel="alternate" type="application/rss+xml" title="Andi Ulia Rahman" href="https://andiulia.my.id/sitemap.xml" />
 
 <script type="application/ld+json">
@@ -1487,6 +1490,14 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
 .tl-item:has(.ph:not(.has-img)){grid-template-columns:1fr!important;gap:0!important;}
 .b-photo:has(.ph:not(.has-img)){display:none!important;}
 .dt-gal:has(.ph:not(.has-img)){display:none!important;}
+/* --- tombol bahasa di navigasi --- */
+.nav-links a.lang-sw{
+  padding:4px 8px!important;border:2px solid var(--ink);border-radius:4px;
+  font-size:10.5px!important;font-weight:700;letter-spacing:.1em;line-height:1;
+  color:var(--ink)!important;
+}
+.nav-links a.lang-sw::after{display:none;}
+.nav-links a.lang-sw:hover{background:var(--ink);color:var(--paper)!important;}
 </style>
 </head>
 <body>
@@ -1512,6 +1523,7 @@ a *,button *,[role="button"] *{cursor:var(--cur-hand),pointer;}
       <a href="#work">Karya</a>
       <a href="#journey">Perjalanan</a>
       <a href="#contact">Kontak</a>
+      <a href="en/" hreflang="en" class="lang-sw" aria-label="Switch to English">EN</a>
     </nav>
     <a href="#contact" class="btn btn-primary">Mari Bicara</a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
