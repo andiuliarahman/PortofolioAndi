@@ -641,7 +641,7 @@ footer{
 }
 /* 9 kartu: di layar 2 kolom, kartu terakhir melebar supaya tidak ada sel kosong */
 @media (max-width:1040px) and (min-width:761px){
-  .work-grid .card:last-child{grid-column:span 2}
+  .work-grid .card:last-child:nth-child(odd){grid-column:span 2}
 }
 @media (max-width:760px){
   .wrap{padding:0 20px}
@@ -860,8 +860,38 @@ footer{
         </div>
       </article>
 
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">UNS Survey</span><span class="card-idx">07</span></div>
+        <h3>Financial Literacy, Digital Literacy, AI Adoption &amp; SME Export Readiness Survey</h3>
+        <p>A multi-variable SME research survey covering financial and digital literacy, AI adoption, export readiness, and participation in international trade. Handled end-to-end data cleaning, missing-value treatment, and variable standardisation so the dataset was ready for analysis.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Data Cleaning</span><span>Missing Values</span><span>Data Standardisation</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">UNS Survey</span><span class="card-idx">08</span></div>
+        <h3>Fintech Adoption &amp; Eco-Innovation Research Survey</h3>
+        <p>A survey on fintech adoption and eco-innovation practices. Responsible for data cleaning, variable coding, and consistency checks across respondent answers so the research findings could stand up to scrutiny.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Data Cleaning</span><span>Variable Coding</span><span>Consistency Check</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">UNS Survey</span><span class="card-idx">09</span></div>
+        <h3>MSME Digital Adoption Survey 2026</h3>
+        <p>A large-scale survey on digital adoption among ultra-micro, micro, small, and medium enterprises. Cleaned, validated, and structured the dataset to ensure accuracy and readiness for statistical analysis.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Data Validation</span><span>Data Structuring</span><span>MSME</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
       <article class="card" data-cat="magang">
-        <div class="card-top"><span class="tag">Internship</span><span class="card-idx">07</span></div>
+        <div class="card-top"><span class="tag">Internship</span><span class="card-idx">10</span></div>
         <h3>Project Assistant, UNS Fintech Center</h3>
         <p>Project Assistant at UNS's fintech and financial inclusion research centre. Handled three research surveys at once: financial and digital literacy, MSME digital adoption, plus fintech adoption and eco-innovation, from deployment through to the research report.</p>
         <div class="card-foot">
@@ -871,7 +901,7 @@ footer{
       </article>
 
       <article class="card" data-cat="magang">
-        <div class="card-top"><span class="tag">Internship</span><span class="card-idx">08</span></div>
+        <div class="card-top"><span class="tag">Internship</span><span class="card-idx">11</span></div>
         <h3>Panel Data Regression: Macro News &amp; Asset Prices</h3>
         <p>Internship in the Business Development division of PT Solusi 247. Applied panel data regression to measure how US macroeconomic and microeconomic news moved the price of stocks, Bitcoin, and gold, from data collection through to business insight.</p>
         <div class="card-foot">
@@ -881,7 +911,7 @@ footer{
       </article>
 
       <article class="card" data-cat="magang">
-        <div class="card-top"><span class="tag">Internship</span><span class="card-idx">09</span></div>
+        <div class="card-top"><span class="tag">Internship</span><span class="card-idx">12</span></div>
         <h3>Apron Movement Control: Airside Operations Data</h3>
         <p>Internship at PT Angkasa Pura Indonesia (InJourney), YIA, Airside Operations Department. Supervised the movement of aircraft, vehicles, and personnel across the apron, and logged daily flight data for airside traffic reporting.</p>
         <div class="card-foot">
@@ -1347,7 +1377,7 @@ if (M && !reduce) {
     M.animate(cards.filter(c => !c.classList.contains('hide')),
       { opacity: [0, 1], y: [26, 0] },
       { duration: 0.62, delay: M.stagger(0.055), easing: [0.16, 1, 0.3, 1] });
-  }, { amount: 0.01 });   /* grid 9 kartu lebih tinggi dari layar; ambang 15% tak pernah tercapai */
+  }, { amount: 0.01 });   /* grid 12 cards taller than the viewport; a 15% threshold never fires */
 
   cards.forEach(card => {
     card.addEventListener('pointerenter', () => {

@@ -641,7 +641,7 @@ footer{
 }
 /* 9 kartu: di layar 2 kolom, kartu terakhir melebar supaya tidak ada sel kosong */
 @media (max-width:1040px) and (min-width:761px){
-  .work-grid .card:last-child{grid-column:span 2}
+  .work-grid .card:last-child:nth-child(odd){grid-column:span 2}
 }
 @media (max-width:760px){
   .wrap{padding:0 20px}
@@ -852,8 +852,35 @@ footer{
           <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </div>
       </article>
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">Survei UNS</span><span class="card-idx">07</span></div>
+        <h3>Survei Literasi Keuangan, Digital, Adopsi AI &amp; Kesiapan Ekspor UMKM</h3>
+        <p>Survei multi-variabel untuk UMKM: literasi keuangan dan digital, adopsi AI, kesiapan ekspor, serta partisipasi dalam perdagangan internasional. Menangani pembersihan data end-to-end, penanganan missing value, dan standardisasi variabel agar dataset riset siap dianalisis.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Data Cleaning</span><span>Missing Values</span><span>Standardisasi Data</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">Survei UNS</span><span class="card-idx">08</span></div>
+        <h3>Survei Penelitian Fintech Adoption &amp; Eco-Innovation</h3>
+        <p>Survei tentang adopsi teknologi finansial dan praktik eco-innovation. Bertanggung jawab pada pembersihan data, coding variabel, dan pengecekan konsistensi jawaban responden agar temuan riset bisa dipertanggungjawabkan.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Data Cleaning</span><span>Variable Coding</span><span>Consistency Check</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">Survei UNS</span><span class="card-idx">09</span></div>
+        <h3>Survei Adopsi Digital Usaha Ultra Mikro, Mikro, Kecil &amp; Menengah 2026</h3>
+        <p>Survei skala besar tentang adopsi digital pada usaha ultra mikro, mikro, kecil, dan menengah. Membersihkan, memvalidasi, dan menata struktur dataset agar akurat dan siap dianalisis secara statistik.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Data Validation</span><span>Data Structuring</span><span>UMKM</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
       <article class="card" data-cat="magang">
-        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">07</span></div>
+        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">10</span></div>
         <h3>Project Assistant, UNS Fintech Center</h3>
         <p>Project Assistant di pusat riset fintech dan inklusi keuangan UNS. Menangani tiga survei riset sekaligus: literasi keuangan dan digital, adopsi digital UMKM, serta fintech adoption dan eco-innovation, dari deployment sampai laporan riset.</p>
         <div class="card-foot">
@@ -862,7 +889,7 @@ footer{
         </div>
       </article>
       <article class="card" data-cat="magang">
-        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">08</span></div>
+        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">11</span></div>
         <h3>Regresi Data Panel: Berita Makro &amp; Harga Aset</h3>
         <p>Magang di divisi Business Development PT Solusi 247. Menerapkan regresi data panel untuk mengukur dampak berita ekonomi makro dan mikro Amerika terhadap harga saham, Bitcoin, dan emas, mulai dari pengumpulan data sampai penyusunan insight bisnis.</p>
         <div class="card-foot">
@@ -871,7 +898,7 @@ footer{
         </div>
       </article>
       <article class="card" data-cat="magang">
-        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">09</span></div>
+        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">12</span></div>
         <h3>Apron Movement Control: Data Operasi Airside</h3>
         <p>Internship di PT Angkasa Pura Indonesia (InJourney), YIA, Department Operasional Airside. Mengawasi pergerakan pesawat, kendaraan, dan personel di apron, sekaligus mencatat data penerbangan harian untuk pelaporan lalu lintas airside.</p>
         <div class="card-foot">
@@ -1337,7 +1364,7 @@ if (M && !reduce) {
     M.animate(cards.filter(c => !c.classList.contains('hide')),
       { opacity: [0, 1], y: [26, 0] },
       { duration: 0.62, delay: M.stagger(0.055), easing: [0.16, 1, 0.3, 1] });
-  }, { amount: 0.01 });   /* grid 9 kartu lebih tinggi dari layar; ambang 15% tak pernah tercapai */
+  }, { amount: 0.01 });   /* grid 12 kartu lebih tinggi dari layar; ambang 15% tak pernah tercapai */
 
   cards.forEach(card => {
     card.addEventListener('pointerenter', () => {
