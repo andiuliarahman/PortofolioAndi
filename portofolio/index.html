@@ -957,7 +957,7 @@ footer{
         <div>
           <h3>BSc in Statistics</h3>
           <div class="tl-where">Universitas Sebelas Maret &middot; Surakarta &middot; GPA 3.64 / 4.00 &middot; Cumlaude</div>
-          <p>Won national-level awards in two stock investment competitions and served as an undergraduate statistics teaching assistant at UNS, teaching Forecasting Methods, Calculus, and Probability. Both taught me the same lesson: a number never speaks for itself, it has to be tested before it can be trusted.</p>
+          <p>Won national-level awards in two stock investment competitions and served as an undergraduate statistics teaching assistant at UNS, teaching Forecasting Methods, Calculus, and Probability.</p>
         </div>
         <button class="dt-btn" data-detail="kampus">Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
@@ -1042,7 +1042,7 @@ footer{
         <div>
           <h3>Internship: Apron Movement Control</h3>
           <div class="tl-where">PT Angkasa Pura Indonesia (InJourney) &middot; YIA &middot; Airside Operations Dept.</div>
-          <p>Supervised the movement of aircraft, vehicles, and personnel on the apron, and did daily flight data entry. This is where I learned that field data is rarely tidy, and that is exactly where an analyst earns their keep.</p>
+          <p>Supervised the movement of aircraft, vehicles, and personnel on the apron, and did daily flight data entry.</p>
         </div>
         <button class="dt-btn" data-detail="apron">Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
@@ -1057,7 +1057,7 @@ footer{
             <li>Multivariable Calculus</li>
             <li>Probability</li>
           </ul>
-          <p>Graded assignments, projects, and exams against the marking guide. Teaching statistics again forced me to understand the foundations, not just memorise the formulas.</p>
+          <p>Graded assignments, projects, and exams against the marking guide.</p>
         </div>
         <button class="dt-btn" data-detail="asdos">Details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
@@ -2042,7 +2042,6 @@ try {
           'Kept apron activity inside the safety procedures.'
         ]},
         {h:'What I learned', items:[
-          'Field data is rarely tidy, and that is exactly where an analyst earns their keep.',
           'One entry error can ripple into an operational decision, so accuracy is not optional.'
         ]}
       ],
@@ -2062,9 +2061,6 @@ try {
         ]},
         {h:'What I did', items:[
           'Graded assignments, projects, and exams against the course rubric.'
-        ]},
-        {h:'What I learned', items:[
-          'Teaching statistics back to students forces you to understand the foundations, not just memorise formulas.'
         ]}
       ],
       photos:[['asdos-1.jpg','Teaching assistant class'],['asdos-2.jpg','Grading'],['asdos-3.jpg','Teaching documentation']]
@@ -2375,7 +2371,8 @@ if (hasG) {
     if (!shown) { shown = true; el.style.opacity = '1'; }
   }
 
-  addEventListener('pointermove', function (e) {
+  var moveEvent = ('onpointerrawupdate' in window) ? 'pointerrawupdate' : 'pointermove';
+  addEventListener(moveEvent, function (e) {
     if (e.pointerType === 'touch') return;
     mx = e.clientX; my = e.clientY; show();
   }, { passive: true });
@@ -2395,8 +2392,8 @@ if (hasG) {
   });
 
   (function loop() {
-    cx += (mx - cx) * 0.38;
-    cy += (my - cy) * 0.38;
+    cx += (mx - cx) * 0.9;
+    cy += (my - cy) * 0.9;
     el.style.transform = 'translate3d(' + (cx - 1.4) + 'px,' + (cy - 0.9) + 'px,0)';
     requestAnimationFrame(loop);
   })();

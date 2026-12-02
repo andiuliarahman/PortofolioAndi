@@ -943,7 +943,7 @@ footer{
         <div>
           <h3>S1 Statistika</h3>
           <div class="tl-where">Universitas Sebelas Maret · Surakarta · IPK 3,64 / 4,00 · Cumlaude</div>
-          <p>Juara tingkat nasional di dua kompetisi investasi saham, lalu dipercaya menjadi asisten dosen Statistika di UNS untuk Metode Peramalan, Kalkulus, dan Probabilitas. Dari dua pengalaman itu saya belajar satu hal: angka tidak pernah bicara sendiri, harus diuji dulu sebelum dipercaya.</p>
+          <p>Juara tingkat nasional di dua kompetisi investasi saham, lalu dipercaya menjadi asisten dosen Statistika di UNS untuk Metode Peramalan, Kalkulus, dan Probabilitas.</p>
         </div>
         <button class="dt-btn" data-detail="kampus">Detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
@@ -1028,7 +1028,7 @@ footer{
         <div>
           <h3>Internship: Apron Movement Control</h3>
           <div class="tl-where">PT Angkasa Pura Indonesia (InJourney) · YIA · Dept. Operasional Airside</div>
-          <p>Mengawasi pergerakan pesawat, kendaraan, dan personel di apron, serta melakukan data entry penerbangan. Di sini saya belajar bahwa data di lapangan jarang rapi, dan justru di situ pekerjaan analis paling terasa.</p>
+          <p>Mengawasi pergerakan pesawat, kendaraan, dan personel di apron, serta melakukan data entry penerbangan.</p>
         </div>
         <button class="dt-btn" data-detail="apron">Detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
@@ -1043,7 +1043,7 @@ footer{
             <li>Kalkulus Peubah Banyak</li>
             <li>Probabilitas</li>
           </ul>
-          <p>Mengoreksi tugas, proyek, dan ujian mahasiswa sesuai pedoman. Mengajar ulang statistik memaksa saya memahami dasarnya, bukan sekadar menghafal rumus.</p>
+          <p>Mengoreksi tugas, proyek, dan ujian mahasiswa sesuai pedoman.</p>
         </div>
         <button class="dt-btn" data-detail="asdos">Detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
@@ -2028,7 +2028,6 @@ try {
           'Memastikan aktivitas di apron berjalan sesuai prosedur keselamatan.'
         ]},
         {h:'Yang saya pelajari', items:[
-          'Data lapangan jarang rapi, dan justru di situ pekerjaan analis paling terasa.',
           'Satu kesalahan entry bisa berdampak ke keputusan operasional, jadi ketelitian bukan pilihan.'
         ]}
       ],
@@ -2048,9 +2047,6 @@ try {
         ]},
         {h:'Yang saya kerjakan', items:[
           'Mengoreksi tugas, proyek, dan ujian mahasiswa sesuai pedoman yang ditetapkan.'
-        ]},
-        {h:'Yang saya pelajari', items:[
-          'Mengajar ulang statistik memaksa saya memahami dasarnya, bukan sekadar menghafal rumus.'
         ]}
       ],
       photos:[['asdos-1.jpg','Kelas asisten dosen'],['asdos-2.jpg','Proses koreksi'],['asdos-3.jpg','Dokumentasi mengajar']]
@@ -2361,7 +2357,8 @@ if (hasG) {
     if (!shown) { shown = true; el.style.opacity = '1'; }
   }
 
-  addEventListener('pointermove', function (e) {
+  var moveEvent = ('onpointerrawupdate' in window) ? 'pointerrawupdate' : 'pointermove';
+  addEventListener(moveEvent, function (e) {
     if (e.pointerType === 'touch') return;
     mx = e.clientX; my = e.clientY; show();
   }, { passive: true });
@@ -2381,8 +2378,8 @@ if (hasG) {
   });
 
   (function loop() {
-    cx += (mx - cx) * 0.38;
-    cy += (my - cy) * 0.38;
+    cx += (mx - cx) * 0.9;
+    cy += (my - cy) * 0.9;
     el.style.transform = 'translate3d(' + (cx - 1.4) + 'px,' + (cy - 0.9) + 'px,0)';
     requestAnimationFrame(loop);
   })();
