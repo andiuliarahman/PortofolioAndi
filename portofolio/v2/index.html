@@ -603,6 +603,10 @@ footer{
   .sent-right{border-top:1px solid var(--line)}
   .contact-grid{grid-template-columns:1fr}
 }
+/* 9 kartu: di layar 2 kolom, kartu terakhir melebar supaya tidak ada sel kosong */
+@media (max-width:1040px) and (min-width:761px){
+  .work-grid .card:last-child{grid-column:span 2}
+}
 @media (max-width:760px){
   .wrap{padding:0 20px}
   .hero{padding:118px 0 64px}
@@ -701,7 +705,7 @@ footer{
         </div>
         <div class="stats">
           <div class="stat"><b data-count="3.64">0,00</b><span>IPK / 4,00</span><i>Cumlaude</i></div>
-          <div class="stat"><b data-count="8">0</b><span>Proyek Survei</span></div>
+          <div class="stat"><b data-count="9">0</b><span>Proyek Survei</span></div>
           <div class="stat"><b data-count="3">0</b><span>Lembaga Nasional</span></div>
         </div>
       </div>
@@ -744,18 +748,15 @@ footer{
     <div class="sec-head">
       <div class="eyebrow"><i>01</i><span>Karya</span></div>
       <h2 class="split">Yang pernah saya <em>bangun</em></h2>
-      <p class="sec-sub">Delapan survei untuk OJK, LPS, dan BPKH, satu aplikasi peramalan bandara, dan dua magang. Semuanya dimulai dari hal yang sama: merapikan data mentah lebih dulu.</p>
+      <p class="sec-sub">Sembilan survei untuk OJK, LPS, BPKH, dan UNS Fintech Center, satu aplikasi peramalan bandara, dan tiga magang. Semuanya dimulai dari hal yang sama: merapikan data mentah lebih dulu.</p>
       <div class="filters" id="filters">
         <button class="on" data-f="all">Semua</button>
-        <button data-f="survei">Survei</button>
         <button data-f="proyek">Proyek</button>
         <button data-f="magang">Magang</button>
       </div>
     </div>
 
-    <div class="work-grid" id="workGrid">
-
-      <article class="card" data-cat="proyek">
+    <div class="work-grid" id="workGrid">      <article class="card" data-cat="proyek">
         <div class="card-top"><span class="tag hi">Proyek utama</span><span class="card-idx">01</span></div>
         <h3>Forecasting Penumpang, Traffic &amp; Cargo Bandara</h3>
         <p>Web app untuk memproyeksikan jumlah penumpang, pergerakan pesawat, dan kargo di Yogyakarta International Airport pada periode puncak, yaitu Natal &amp; Tahun Baru serta mudik Lebaran. Model Prophet menangkap musiman tahunan sekaligus lonjakan hari raya, lalu dipublikasikan sebagai aplikasi web lewat RStudio.</p>
@@ -764,9 +765,8 @@ footer{
           <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </div>
       </article>
-
-      <article class="card" data-cat="survei">
-        <div class="card-top"><span class="tag">Survei</span><span class="card-idx">02</span></div>
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">Survei OJK</span><span class="card-idx">02</span></div>
         <h3>Survei Kepuasan Stakeholder OJK 2026</h3>
         <p>Tim pengolahan dan analisis data untuk survei kepuasan pemangku kepentingan Otoritas Jasa Keuangan. Dataset skala besar dibersihkan, divalidasi, dan distandarkan lebih dulu, baru dianalisis secara statistik dan deskriptif sebagai dasar laporan evaluasi OJK.</p>
         <div class="card-foot">
@@ -774,9 +774,8 @@ footer{
           <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </div>
       </article>
-
-      <article class="card" data-cat="survei">
-        <div class="card-top"><span class="tag">Survei</span><span class="card-idx">03</span></div>
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">Survei LPS</span><span class="card-idx">03</span></div>
         <h3>Survei Kepercayaan Deposan (SKD) LPS 2026</h3>
         <p>Dua gelombang survei Lembaga Penjamin Simpanan, Q3 dan Q4 2026, di Jawa Tengah dan DIY. Mulai dari perekrutan dan penyaringan responden deposan, wawancara terstruktur, sampai validasi kiriman lapangan agar kuota sampel terpenuhi tanpa mengorbankan integritas data.</p>
         <div class="card-foot">
@@ -784,9 +783,8 @@ footer{
           <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </div>
       </article>
-
-      <article class="card" data-cat="survei">
-        <div class="card-top"><span class="tag">Survei</span><span class="card-idx">04</span></div>
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">Survei BPKH</span><span class="card-idx">04</span></div>
         <h3>Survei Layanan Keuangan Haji BPKH 2026</h3>
         <p>Enumerator sekaligus analis data di Embarkasi Pondok Gede, Jakarta. Mewawancarai calon jemaah haji untuk mengumpulkan data layanan keuangan haji, lalu mengolah dan menganalisisnya menjadi masukan perbaikan layanan.</p>
         <div class="card-foot">
@@ -794,9 +792,35 @@ footer{
           <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </div>
       </article>
-
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">Survei OJK</span><span class="card-idx">05</span></div>
+        <h3>Survei Kepuasan Stakeholder OJK 2025</h3>
+        <p>Gelombang sebelumnya dari survei yang sama, kali ini sebagai enumerator. Menjangkau responden di wilayah riset, menyebarkan survei digital, lalu menjaga kelengkapan data lewat penyaringan responden dan pelacakan kiriman.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Enumerator</span><span>Survei Digital</span><span>OJK</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+      <article class="card" data-cat="proyek">
+        <div class="card-top"><span class="tag">Survei Aspirasi</span><span class="card-idx">06</span></div>
+        <h3>Survei Aspirasi Masyarakat Solo Raya</h3>
+        <p>Survei aspirasi publik menjelang Pilkada di kawasan Solo Raya. Merancang instrumen, turun langsung mewawancarai warga, lalu merekap hasilnya sebagai masukan bagi calon kepala daerah.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Instrumen Survei</span><span>Wawancara</span><span>Data Primer</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
       <article class="card" data-cat="magang">
-        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">05</span></div>
+        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">07</span></div>
+        <h3>Project Assistant, UNS Fintech Center</h3>
+        <p>Project Assistant di pusat riset fintech dan inklusi keuangan UNS. Menangani tiga survei riset sekaligus: literasi keuangan dan digital, adopsi digital UMKM, serta fintech adoption dan eco-innovation, dari deployment sampai laporan riset.</p>
+        <div class="card-foot">
+          <div class="tags"><span>Survei</span><span>Data Cleaning</span><span>Laporan</span></div>
+          <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+      <article class="card" data-cat="magang">
+        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">08</span></div>
         <h3>Regresi Data Panel: Berita Makro &amp; Harga Aset</h3>
         <p>Magang di divisi Business Development PT Solusi 247. Menerapkan regresi data panel untuk mengukur dampak berita ekonomi makro dan mikro Amerika terhadap harga saham, Bitcoin, dan emas, mulai dari pengumpulan data sampai penyusunan insight bisnis.</p>
         <div class="card-foot">
@@ -804,9 +828,8 @@ footer{
           <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </div>
       </article>
-
       <article class="card" data-cat="magang">
-        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">06</span></div>
+        <div class="card-top"><span class="tag">Magang</span><span class="card-idx">09</span></div>
         <h3>Apron Movement Control: Data Operasi Airside</h3>
         <p>Internship di PT Angkasa Pura Indonesia (InJourney), YIA, Department Operasional Airside. Mengawasi pergerakan pesawat, kendaraan, dan personel di apron, sekaligus mencatat data penerbangan harian untuk pelaporan lalu lintas airside.</p>
         <div class="card-foot">
@@ -814,7 +837,6 @@ footer{
           <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </div>
       </article>
-
     </div>
   </div>
 </section>
@@ -1267,7 +1289,7 @@ if (M && !reduce) {
     M.animate(cards.filter(c => !c.classList.contains('hide')),
       { opacity: [0, 1], y: [26, 0] },
       { duration: 0.62, delay: M.stagger(0.055), easing: [0.16, 1, 0.3, 1] });
-  }, { amount: 0.15 });
+  }, { amount: 0.01 });   /* grid 9 kartu lebih tinggi dari layar; ambang 15% tak pernah tercapai */
 
   cards.forEach(card => {
     card.addEventListener('pointerenter', () => {
