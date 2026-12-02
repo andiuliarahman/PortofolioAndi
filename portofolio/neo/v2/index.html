@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#08080A" />
 <meta name="robots" content="noindex,follow" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2308080A'/%3E%3Cpath d='M12 46 L26 32 L38 38 L52 18' fill='none' stroke='%23FF4B3A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-<link rel="canonical" href="https://andiulia.my.id/portofolio/v2/" />
+<link rel="canonical" href="https://andiulia.my.id/portofolio/" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Andi Ulia Rahman" />
@@ -668,7 +668,7 @@ footer{
       <a href="#sentiment">Sentimen</a>
       <a href="#about">Tentang</a>
       <a href="#contact">Kontak</a>
-      <a href="../en/" hreflang="en" aria-label="Switch to English">EN</a>
+      <a href="../../" hreflang="en" aria-label="Switch to English">EN</a>
     </nav>
     <a href="#contact" class="top-cta">Mari bicara <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -1079,7 +1079,7 @@ footer{
       </div>
 
       <figure class="portrait rise">
-        <img src="../../assets/photos/portrait.jpg" alt="Andi Ulia Rahman memegang buket bunga usai wisuda" width="720" height="864" fetchpriority="high" />
+        <img src="../../../assets/photos/portrait.jpg" alt="Andi Ulia Rahman memegang buket bunga usai wisuda" width="720" height="864" fetchpriority="high" />
         <figcaption>Wisuda, 2026</figcaption>
       </figure>
     </div>
@@ -1113,7 +1113,7 @@ footer{
 
     <div class="contact-cta">
       <a href="mailto:andiuliarahman@gmail.com" class="btn btn-primary">Kirim email <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="../../assets/CV_Andi_Ulia_Rahman.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Unduh CV</a>
+      <a href="../../../assets/CV_Andi_Ulia_Rahman.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Unduh CV</a>
       <a href="../" class="btn btn-ghost">Semua tautan</a>
     </div>
 
@@ -2201,7 +2201,7 @@ try {
     $('#dtGal').innerHTML = !d.photos.length ? '' : '<div class="dt-gal-lbl">Dokumentasi</div>'
       + d.photos.map(function(ph){
           return '<figure class="ph" data-cap="' + ph[1] + '">'
-            + '<img src="../assets/photos/' + ph[0] + '" alt="' + ph[1] + '" loading="lazy" width="800" height="600" />'
+            + '<img src="../../../assets/photos/' + ph[0] + '" alt="' + ph[1] + '" loading="lazy" width="800" height="600" />'
             + '<div class="ph-empty">' + CAM + '<span>' + ph[0] + '</span></div>'
             + '<figcaption class="ph-cap">' + ph[1] + '</figcaption></figure>';
         }).join('');

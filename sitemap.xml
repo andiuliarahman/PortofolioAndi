@@ -9,14 +9,16 @@
     <loc>https://andiulia.my.id/portofolio/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://andiulia.my.id/portofolio/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andiulia.my.id/portofolio/en/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andiulia.my.id/portofolio/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://andiulia.my.id/portofolio/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andiulia.my.id/portofolio/"/>
   </url>
   <url>
-    <loc>https://andiulia.my.id/portofolio/en/</loc>
+    <loc>https://andiulia.my.id/portofolio/id/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://andiulia.my.id/portofolio/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://andiulia.my.id/portofolio/en/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andiulia.my.id/portofolio/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://andiulia.my.id/portofolio/id/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andiulia.my.id/portofolio/"/>
   </url>
 </urlset>
