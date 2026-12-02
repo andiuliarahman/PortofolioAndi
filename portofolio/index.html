@@ -1500,7 +1500,7 @@ try {
     {ym:'2026-09', v:6071.14},
     {ym:'2026-10', v:5057.05}
   ];
-  const MO = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const nf0 = v => Math.round(v).toLocaleString('en-US');
   const nf2 = v => v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const lab = d => MO[+d.ym.slice(5,7)-1]+' '+d.ym.slice(0,4);
@@ -1546,7 +1546,7 @@ try {
   function chgParts(p){
     const neg = p < 0;
     return {cls: neg ? 'chg-down' : 'chg-up',
-            txt: (neg ? '\u2212' : '+') + Math.abs(p).toFixed(1).replace('.',',') + '%'};
+            txt: (neg ? '\u2212' : '+') + Math.abs(p).toFixed(1) + '%'};
   }
 
   function draw(){
@@ -1863,7 +1863,7 @@ try {
     fill.style.background = state==='pos' ? 'var(--pos)' : state==='neg' ? 'var(--neg)' : 'var(--dim)';
 
     tokens.innerHTML = r.hits.slice(0,8).map(h=>
-      '<span class="'+(h.v>0?'t-pos':'t-neg')+'">'+h.w+' '+(h.v>0?'+':'')+h.v.toFixed(1).replace('.0','').replace('.',',')+'</span>'
+      '<span class="'+(h.v>0?'t-pos':'t-neg')+'">'+h.w+' '+(h.v>0?'+':'')+h.v.toFixed(1).replace('.0','')+'</span>'
     ).join('');
   }
 
