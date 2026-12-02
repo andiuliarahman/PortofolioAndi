@@ -229,8 +229,10 @@ h1 .wi{display:inline-block;will-change:transform}
 
 .stats{display:flex;gap:38px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
 .stat b{
-  display:block;font-family:var(--serif);font-size:34px;line-height:1;
-  letter-spacing:-.01em;color:var(--txt);
+  display:block;font-family:var(--sans);font-size:36px;font-weight:600;line-height:1;
+  letter-spacing:-.025em;color:var(--txt);
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
 }
 .stat span{
   display:block;margin-top:7px;font-family:var(--mono);font-size:10px;
@@ -687,6 +689,7 @@ footer{
 }
 
 </style>
+<style>html,html *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='20'%20viewBox='0%200%2019%2023'%3E%3Cpath%20d='M1.8%201.8L1.8%2019.2L6.9%2014.9L9.6%2021.4L12.1%2020.2L9.4%2013.7L15.4%2013.2Z'%20fill='%23ffffff'%20stroke='%23111111'%20stroke-width='2'%20stroke-linejoin='round'/%3E%3C/svg%3E") 2 2,auto!important}</style>
 </head>
 <body>
 
@@ -2322,6 +2325,5 @@ if (hasG) {
 }
 
 </script>
-<script src="../../assets/cursor.js" defer></script>
 </body>
 </html>
