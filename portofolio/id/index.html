@@ -167,6 +167,21 @@ body::before{
   color:var(--dim-2);padding-bottom:26px;border-bottom:1px solid var(--line);
 }
 .hero-top b{color:var(--red);font-weight:400}
+.open-badge{
+  display:inline-flex;align-items:center;gap:9px;margin:26px 0 0;padding:7px 13px;
+  border:1px solid rgba(255,75,58,.42);border-radius:999px;background:rgba(255,75,58,.07);
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt);
+}
+.open-badge i{
+  width:6px;height:6px;border-radius:50%;background:var(--red);
+  animation:ob-pulse 2s infinite;
+}
+.open-badge b{color:var(--dim-2);font-weight:400}
+@keyframes ob-pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,75,58,.5)}
+  70%{box-shadow:0 0 0 8px rgba(255,75,58,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,75,58,0)}
+}
 
 h1{
   font-family:var(--serif);font-weight:400;
@@ -210,6 +225,7 @@ h1 .wi{display:inline-block;will-change:transform}
 .btn-primary:hover svg{transform:translateX(4px)}
 .btn-ghost{border-color:var(--line-2);color:var(--txt)}
 .btn-ghost:hover{border-color:var(--red);color:var(--red)}
+.btn-li svg{width:15px;height:15px;fill:currentColor;stroke:none}
 
 .stats{display:flex;gap:38px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
 .stat b{
@@ -401,6 +417,19 @@ h2 .wi{display:inline-block;will-change:transform}
   font-size:16.5px;font-weight:500;letter-spacing:-.01em;margin:0 0 5px;color:var(--txt);
 }
 .tl-where{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--red);opacity:.85}
+.tl-points{
+  list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));
+  gap:5px 26px;margin:10px 0 0;padding:0;
+}
+.tl-points li{
+  position:relative;padding-left:13px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.03em;color:var(--txt-2);
+}
+.tl-points li::before{
+  content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;
+  border-radius:50%;background:var(--red);
+}
+@media(max-width:640px){.tl-points{grid-template-columns:1fr}}
 .tl-row p{font-size:13.5px;line-height:1.62;color:var(--dim);margin:9px 0 0;max-width:62ch}
 .dt-btn{
   display:inline-flex;align-items:center;gap:7px;margin-top:2px;
@@ -693,6 +722,8 @@ footer{
       <span>Surakarta, Indonesia</span>
     </div>
 
+    <span class="open-badge"><i></i>Open to work<b>&middot;</b>Data Analyst / Data Engineer</span>
+
     <h1 class="split">
       <span class="ln">Membedakan pola</span>
       <span class="ln">dari <em>kebetulan</em>.</span>
@@ -709,6 +740,10 @@ footer{
         <div class="hero-cta">
           <a href="#work" class="btn btn-primary">Lihat karya <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a href="#sentiment" class="btn btn-ghost">Coba detektor sentimen</a>
+          <a href="https://www.linkedin.com/in/andiulia" target="_blank" rel="noopener" class="btn btn-ghost btn-li">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.83v2.18h.05c.53-1 1.84-2.18 3.79-2.18 4.05 0 4.8 2.67 4.8 6.14V24h-4v-8.68c0-2.07-.04-4.73-2.88-4.73-2.88 0-3.32 2.25-3.32 4.58V24H8V8z"/></svg>
+            LinkedIn
+          </a>
         </div>
         <div class="stats">
           <div class="stat"><b data-count="3.64">0,00</b><span>IPK / 4,00</span><i>Cumlaude</i></div>
@@ -957,7 +992,13 @@ footer{
         <div class="tl-when">Agu — Des 2024</div>
         <div>
           <h3>Asisten Dosen</h3>
-          <div class="tl-where">UNS · Metode Peramalan, Kalkulus 1, Kalkulus Peubah Banyak, Probabilitas</div>
+          <div class="tl-where">UNS &middot; Asisten dosen</div>
+          <ul class="tl-points">
+            <li>Metode Peramalan</li>
+            <li>Kalkulus 1</li>
+            <li>Kalkulus Peubah Banyak</li>
+            <li>Probabilitas</li>
+          </ul>
           <p>Mengoreksi tugas, proyek, dan ujian mahasiswa sesuai pedoman. Mengajar ulang statistik memaksa saya memahami dasarnya, bukan sekadar menghafal rumus.</p>
         </div>
         <button class="dt-btn" data-detail="asdos">Detail <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
