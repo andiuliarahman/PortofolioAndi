@@ -687,6 +687,134 @@ footer{
   .stat b{font-size:28px}
 }
 
+/* ============================================================
+   CINEMATIC INTRO
+   ============================================================ */
+.intro{
+  position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;
+  background:var(--bg);cursor:pointer;
+  animation:intro-failsafe .5s 6s forwards;
+}
+.intro[data-running]{animation-name:intro-failsafe-late;animation-delay:12s}
+@keyframes intro-failsafe{to{opacity:0;visibility:hidden}}
+@keyframes intro-failsafe-late{to{opacity:0;visibility:hidden}}
+.intro--gone{display:none!important}
+.intro--open{cursor:default}
+
+.intro__sky{position:absolute;inset:0;background:radial-gradient(950px 560px at 50% 40%,#141419 0%,#0A0A0D 55%,#050506 100%)}
+.intro__glow{
+  position:absolute;inset:0;
+  background:radial-gradient(640px 380px at 78% -8%,rgba(255,75,58,.20),transparent 62%),
+             radial-gradient(520px 340px at 4% 104%,rgba(255,75,58,.09),transparent 60%);
+}
+.intro__grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(at 50% 45%,#000 22%,transparent 78%);
+  mask-image:radial-gradient(at 50% 45%,#000 22%,transparent 78%);
+}
+.intro__dots{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent 0%,#000 42%);
+  mask-image:linear-gradient(transparent 0%,#000 42%);
+}
+.intro__bar{
+  position:absolute;left:0;right:0;height:clamp(40px,9vh,96px);background:#020203;z-index:3;
+  animation:intro-bar-in .7s cubic-bezier(.22,1,.36,1) both;
+}
+.intro__bar--top{--from:-100%;top:0;border-bottom:1px solid rgba(255,255,255,.07)}
+.intro__bar--bottom{--from:100%;bottom:0;border-top:1px solid rgba(255,255,255,.07)}
+@keyframes intro-bar-in{0%{transform:translateY(var(--from))}}
+
+.intro__stage{
+  position:relative;z-index:2;width:100%;padding:0 20px;
+  display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3.6vh,36px);
+}
+.intro__logo{--mark:clamp(60px,8vw,96px);display:flex;align-items:center;gap:calc(var(--mark) * .24);position:relative}
+.intro__mark-box{width:var(--mark);height:calc(var(--mark) * 100 / 105.6);position:relative;flex:0 0 auto}
+.intro__mark{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.intro__segments,.intro__route{visibility:hidden}
+.intro__brush{fill:none;stroke:#fff;stroke-width:56px;stroke-dasharray:1;stroke-dashoffset:1px}
+.intro__contrail{fill:none;stroke:var(--red);stroke-opacity:.4;stroke-width:.9px;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1px}
+.intro__plane{opacity:0}
+
+.intro__wordmark-box{position:relative;flex:0 0 auto}
+.intro__wordmark{
+  font-family:var(--sans);font-weight:600;color:var(--txt);
+  font-size:calc(var(--mark) * .43);line-height:1;letter-spacing:-.035em;white-space:nowrap;
+  padding-bottom:.08em;clip-path:inset(0 100% 0 0);
+}
+.intro--wordmark .intro__wordmark{animation:intro-wipe .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes intro-wipe{0%{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+.intro__speed{position:absolute;left:0;height:2px;border-radius:2px;opacity:0;background:var(--red)}
+.intro__speed--1{width:58%;bottom:-8px;height:3px}
+.intro__speed--2{width:34%;bottom:-15px;background:rgba(255,255,255,.5)}
+.intro__speed--3{width:20%;bottom:-22px;background:rgba(255,255,255,.22)}
+.intro--wordmark .intro__speed{animation:intro-speed .6s cubic-bezier(.3,.6,.4,1) forwards}
+.intro--wordmark .intro__speed--2{animation-delay:80ms}
+.intro--wordmark .intro__speed--3{animation-delay:.14s}
+@keyframes intro-speed{
+  0%{opacity:1;transform:translateX(-60%) scaleX(.3)}
+  70%{opacity:1}
+  100%{opacity:0;transform:translateX(210%) scaleX(1)}
+}
+
+.intro__tagline-box{width:100%;max-width:min(92vw,940px);text-align:center}
+.intro__tagline{
+  margin:0;font-family:var(--serif);font-weight:400;color:var(--txt);
+  font-size:clamp(34px,5.4vw,66px);line-height:1.02;letter-spacing:-.02em;
+}
+.intro__word--em{font-style:italic;color:var(--red)}
+.intro__subline{
+  margin:clamp(12px,2.2vh,22px) 0 0;
+  font-family:var(--mono);font-size:clamp(9px,1vw,11px);
+  letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+}
+.intro__word{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(6px)}
+.intro--tagline .intro__word{
+  animation:intro-word .55s cubic-bezier(.22,1,.36,1) calc(var(--w) * var(--word-step,80ms)) forwards;
+}
+@keyframes intro-word{to{opacity:1;transform:none;filter:none}}
+
+.intro__skip{
+  position:absolute;z-index:4;right:20px;bottom:calc(clamp(40px,9vh,96px) / 2 - 17px);
+  padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);color:var(--txt-2);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.intro__skip:hover{background:rgba(255,75,58,.16);border-color:rgba(255,75,58,.5);color:var(--txt)}
+.intro__skip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* state: dilewati */
+.intro--skipped .intro__brush{stroke-dashoffset:0!important}
+.intro--skipped .intro__word{opacity:1;filter:none;transform:none;animation:none}
+.intro--skipped .intro__wordmark{clip-path:none;animation:none}
+.intro--skipped .intro__plane,.intro--skipped .intro__speed,.intro--skipped .intro__contrail{visibility:hidden}
+
+/* state: membuka */
+.intro--open .intro__sky,.intro--open .intro__dots{animation:intro-fade-out var(--intro-open,.85s) ease-in forwards}
+.intro--open .intro__bar--top{animation:intro-bar-up var(--intro-open,.85s) cubic-bezier(.65,0,.35,1) forwards}
+.intro--open .intro__bar--bottom{animation:intro-bar-down var(--intro-open,.85s) cubic-bezier(.65,0,.35,1) forwards}
+.intro--open .intro__stage{animation:intro-stage-out var(--intro-open,.85s) cubic-bezier(.65,0,.35,1) forwards}
+.intro--open .intro__skip{opacity:0;transition:opacity .2s;pointer-events:none}
+@keyframes intro-fade-out{to{opacity:0}}
+@keyframes intro-bar-up{to{transform:translateY(-100%)}}
+@keyframes intro-bar-down{to{transform:translateY(100%)}}
+@keyframes intro-stage-out{to{opacity:0;transform:translateY(-16px) scale(1.04)}}
+
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none!important}
+}
+@media (max-width:560px){
+  .intro__speed--3{display:none}
+  .intro__skip{right:12px}
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -698,6 +826,86 @@ footer{
 <style>html,html *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='20'%20viewBox='0%200%2019%2023'%3E%3Cpath%20d='M1.8%201.8L1.8%2019.2L6.9%2014.9L9.6%2021.4L12.1%2020.2L9.4%2013.7L15.4%2013.2Z'%20fill='%23ffffff'%20stroke='%23111111'%20stroke-width='2'%20stroke-linejoin='round'/%3E%3C/svg%3E") 2 2,auto!important}</style>
 </head>
 <body>
+
+<!-- ================= INTRO ================= -->
+<div class="intro" id="intro" data-intro>
+  <div class="intro__sky" aria-hidden="true">
+    <div class="intro__glow"></div>
+    <div class="intro__grid"></div>
+  </div>
+  <canvas class="intro__dots" aria-hidden="true"></canvas>
+  <div class="intro__bar intro__bar--top" aria-hidden="true"></div>
+  <div class="intro__bar intro__bar--bottom" aria-hidden="true"></div>
+  <div class="intro__stage" aria-hidden="true">
+    <div class="intro__logo">
+      <div class="intro__mark-box">
+        <svg class="intro__mark" viewBox="0 0 105.6 100" role="presentation" focusable="false">
+          <defs>
+            <linearGradient id="introMarkGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FF6A5B"/><stop offset="1" stop-color="#D42E1E"/>
+            </linearGradient>
+            <mask id="intro-bottom" maskUnits="userSpaceOnUse" x="-200" y="-200" width="500" height="500">
+              <path class="intro__brush" data-brush="bottom" d="M-19.88 78.33L117.88 97.67" pathLength="1"></path>
+            </mask>
+            <mask id="intro-middle" maskUnits="userSpaceOnUse" x="-200" y="-200" width="500" height="500">
+              <path class="intro__brush" data-brush="middle" d="M122.64 79.85L-14.49 23.39" pathLength="1"></path>
+            </mask>
+            <mask id="intro-top" maskUnits="userSpaceOnUse" x="-200" y="-200" width="500" height="500">
+              <path class="intro__brush" data-brush="top" d="M-15.92 3.49L129.93 19.29" pathLength="1"></path>
+            </mask>
+          </defs>
+          <g class="intro__segments">
+            <path data-segment="approach" d="M52 -7C46 12-30 18-34 50C-36 72-26 80-8 80"></path>
+            <path data-segment="bottom" d="M-8 80L106 96"></path>
+            <path data-segment="turnRight" d="M106 96C122 98 122 76 106 73"></path>
+            <path data-segment="middle" d="M106 73L4 31"></path>
+            <path data-segment="turnLeft" d="M4 31C-14 30-16 6.5-2 5"></path>
+            <path data-segment="top" d="M-2 5L118 18"></path>
+            <path data-segment="exit" d="M118 18L200 -36"></path>
+          </g>
+          <path class="intro__route" data-route d="M52 -7C46 12-30 18-34 50C-36 72-26 80-8 80L106 96C122 98 122 76 106 73L4 31C-14 30-16 6.5-2 5L118 18L200 -36"></path>
+          <path class="intro__contrail" data-contrail="approach" d="M52 -7C46 12-30 18-34 50C-36 72-26 80-8 80" pathLength="1"></path>
+          <path class="intro__contrail" data-contrail="exit" d="M118 18L200 -36" pathLength="1"></path>
+          <g mask="url(#intro-bottom)">
+            <rect x="2.8" y="0" width="100" height="100" rx="23" fill="url(#introMarkGrad)"/>
+            <text x="52.8" y="52" text-anchor="middle" dominant-baseline="central" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="33" letter-spacing="-.5" fill="#08080A">AU</text>
+          </g>
+          <g mask="url(#intro-middle)">
+            <rect x="2.8" y="0" width="100" height="100" rx="23" fill="url(#introMarkGrad)"/>
+            <text x="52.8" y="52" text-anchor="middle" dominant-baseline="central" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="33" letter-spacing="-.5" fill="#08080A">AU</text>
+          </g>
+          <g mask="url(#intro-top)">
+            <rect x="2.8" y="0" width="100" height="100" rx="23" fill="url(#introMarkGrad)"/>
+            <text x="52.8" y="52" text-anchor="middle" dominant-baseline="central" font-family="Inter, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="33" letter-spacing="-.5" fill="#08080A">AU</text>
+          </g>
+          <g data-plane class="intro__plane">
+            <g transform="translate(-26 0)">
+              <path d="M40 0 0-15l9 15Z" fill="#FFC7BF"></path>
+              <path d="M40 0H9l-5 13Z" fill="#FF4B3A"></path>
+              <path d="m9 0-5 13 10-9Z" fill="#7A170C"></path>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="intro__wordmark-box">
+        <div class="intro__wordmark">Andi Ulia Rahman</div>
+        <span class="intro__speed intro__speed--1"></span>
+        <span class="intro__speed intro__speed--2"></span>
+        <span class="intro__speed intro__speed--3"></span>
+      </div>
+    </div>
+    <div class="intro__tagline-box">
+      <p class="intro__tagline">
+        <span class="intro__word" style="--w:0">Membedakan</span>
+        <span class="intro__word" style="--w:1">pola</span><br />
+        <span class="intro__word" style="--w:2">dari</span>
+        <span class="intro__word intro__word--em" style="--w:3">kebetulan.</span>
+      </p>
+      <p class="intro__subline"><span class="intro__word" style="--w:4">Statistika &middot; Data Survei &middot; Peramalan</span></p>
+    </div>
+  </div>
+  <button type="button" class="intro__skip">Lewati intro</button>
+</div>
 
 <div class="prog" id="prog" aria-hidden="true"></div>
 
@@ -1243,6 +1451,176 @@ footer{
 <div class="lb" id="lb"><button aria-label="Tutup">×</button><img id="lbImg" alt="Dokumentasi" width="1000" height="750" /></div>
 
 
+<script>
+/* Intro sinematik - rute digambar pesawat, wordmark wipe, tagline per kata.
+   Klik di mana saja / Esc / tombol Skip untuk melewati. */
+(function () {
+  var el = document.getElementById('intro');
+  var resolveDone;
+  window.__introDone = new Promise(function (r) { resolveDone = r; });
+  var finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    window.__introRunning = false;
+    if (window.__lenis) { try { window.__lenis.start(); } catch (e) {} }
+    resolveDone();
+  }
+  if (!el) { finish(); return; }
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || location.hash) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+    finish();
+    return;
+  }
+
+  var T = { delay: 220, draw: 1450, gap: 200, wordStep: 80, hold: 620, open: 850, dotsStart: 120, dotsSpan: 1450, dotPop: 260 };
+  window.__introRunning = true;
+  if (window.__lenis) { try { window.__lenis.stop(); } catch (e) {} }
+  try { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); } catch (e) {}
+  el.setAttribute('data-running', '');
+  el.style.setProperty('--word-step', T.wordStep + 'ms');
+
+  var timers = [], raf = 0, opened = false;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  /* kunci scroll selama intro */
+  var block = function (e) { e.preventDefault(); };
+  var scrollKeys = { ' ': 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ArrowUp: 1, ArrowDown: 1 };
+  var onKey = function (e) {
+    if (e.key === 'Escape') { open(true); return; }
+    if (scrollKeys[e.key]) e.preventDefault();
+  };
+  var pinTop = function () { if (window.scrollY !== 0) window.scrollTo(0, 0); };
+  var listening = false;
+  function listen(on) {
+    if (on === listening) return;
+    listening = on;
+    var m = on ? 'addEventListener' : 'removeEventListener';
+    window[m]('wheel', block, { passive: false });
+    window[m]('touchmove', block, { passive: false });
+    window[m]('keydown', onKey);
+    window[m]('scroll', pinTop);
+  }
+  listen(true);
+
+  /* latar: sebaran titik data (canvas) */
+  var dots = (function (canvas) {
+    var noop = { showAll: function () {}, stop: function () {} };
+    if (!canvas) return noop;
+    var p = Math.min(2, window.devicePixelRatio || 1);
+    var w = window.innerWidth, h = window.innerHeight;
+    canvas.width = Math.round(w * p); canvas.height = Math.round(h * p);
+    var x = canvas.getContext('2d');
+    if (!x) return noop;
+    var start = performance.now() + T.dotsStart;
+    var pts = [], n = Math.round(Math.min(170, Math.max(80, (w * h) / 11000)));
+    for (var i = 0; i < n; i++) {
+      var u = Math.random();
+      var base = h * 0.88 - u * h * 0.66;
+      var spread = h * (0.16 + 0.14 * Math.sin(u * Math.PI));
+      pts.push({
+        x: u * w,
+        y: base + (Math.random() + Math.random() - 1) * spread,
+        r: 1.1 + Math.random() * 1.5,
+        red: Math.random() < 0.32,
+        at: u * T.dotsSpan * 0.8 + Math.random() * T.dotsSpan * 0.2
+      });
+    }
+    function frame(now, all) {
+      x.setTransform(p, 0, 0, p, 0, 0);
+      x.clearRect(0, 0, w, h);
+      var more = false;
+      for (var j = 0; j < pts.length; j++) {
+        var d = pts[j];
+        var k = all ? 1 : Math.min(1, (now - start - d.at) / T.dotPop);
+        if (k <= 0) { more = true; continue; }
+        if (k < 1) more = true;
+        var g = k < 0.6 ? (k / 0.6) * 1.35 : 1.35 - ((k - 0.6) / 0.4) * 0.35;
+        x.globalAlpha = all ? (d.red ? 0.5 : 0.2) : Math.min(1, 0.2 + (1 - k) * 0.55);
+        x.fillStyle = d.red ? 'rgb(255,75,58)' : 'rgb(232,226,210)';
+        x.beginPath(); x.arc(d.x, d.y, Math.max(0, d.r * g), 0, Math.PI * 2); x.fill();
+      }
+      return more;
+    }
+    var r = 0;
+    (function loop(now) { if (frame(now, false)) r = requestAnimationFrame(loop); })(performance.now());
+    return {
+      showAll: function () { cancelAnimationFrame(r); frame(performance.now(), true); },
+      stop: function () { cancelAnimationFrame(r); }
+    };
+  })(el.querySelector('.intro__dots'));
+
+  function open(skipped) {
+    if (opened) return;
+    opened = true;
+    timers.forEach(clearTimeout); timers = [];
+    cancelAnimationFrame(raf);
+    dots.stop();
+    listen(false);
+    var dur = skipped ? 450 : T.open;
+    el.style.setProperty('--intro-open', dur + 'ms');
+    el.classList.add('intro--wordmark', 'intro--tagline', 'intro--open');
+    if (skipped) { el.classList.add('intro--skipped'); dots.showAll(); }
+    finish();
+    later(function () { el.classList.add('intro--gone'); if (el.parentNode) el.parentNode.removeChild(el); }, dur + 40);
+  }
+
+  /* rute + kuas */
+  var route = el.querySelector('[data-route]');
+  var plane = el.querySelector('[data-plane]');
+  var brushes = [].slice.call(el.querySelectorAll('[data-brush]'));
+  var contrails = [].slice.call(el.querySelectorAll('[data-contrail]'));
+
+  if (route && plane && route.getTotalLength) {
+    try {
+      var total = route.getTotalLength();
+      var segs = {}, acc = 0;
+      [].forEach.call(el.querySelectorAll('[data-segment]'), function (s) {
+        var len = s.getTotalLength();
+        segs[s.dataset.segment] = { from: acc / total, to: (acc + len) / total };
+        acc += len;
+      });
+      var zTop = segs.top ? segs.top.from : 0.62;
+      var easeIO = function (s) { return s < 0.5 ? 2 * s * s : 1 - Math.pow(-2 * s + 2, 2) / 2; };
+      var t0 = performance.now() + T.delay;
+      var wordmarkOn = false;
+      (function step(now) {
+        var s = Math.max(0, Math.min(1, (now - t0) / T.draw));
+        var n = 0.5 * easeIO(s) + 0.5 * s;
+        var pt = route.getPointAtLength(n * total);
+        var pt2 = route.getPointAtLength(Math.min(total, n * total + 1));
+        var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+        plane.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ') rotate(' + ang + ') scale(0.55)');
+        plane.style.opacity = (n < 0.02 || n > 0.97) ? '0' : '1';
+        for (var i = 0; i < brushes.length; i++) {
+          var b = brushes[i], tb = segs[b.dataset.brush];
+          if (tb) b.style.strokeDashoffset = String(1 - Math.max(0, Math.min(1, (n - tb.from) / (tb.to - tb.from))));
+        }
+        for (var j = 0; j < contrails.length; j++) {
+          var c = contrails[j], tc = segs[c.dataset.contrail];
+          if (tc) c.style.strokeDashoffset = String(1 - Math.max(0, Math.min(1, (n - tc.from) / (tc.to - tc.from))));
+        }
+        if (!wordmarkOn && n >= zTop) { wordmarkOn = true; el.classList.add('intro--wordmark'); }
+        if (s < 1) raf = requestAnimationFrame(step);
+      })(t0);
+
+      var wordCount = el.querySelectorAll('.intro__word').length;
+      var dStart = T.delay + T.draw * zTop + 450 + T.gap;
+      later(function () { el.classList.add('intro--tagline'); }, dStart);
+      later(function () { open(false); }, dStart + wordCount * T.wordStep + T.hold);
+    } catch (err) {
+      open(true);
+    }
+  } else {
+    open(true);
+  }
+
+  el.addEventListener('click', function () { open(true); });
+})();
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -1257,6 +1635,8 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasG = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
 if (hasG) gsap.registerPlugin(ScrollTrigger);
+/* semua animasi hero menunggu intro sinematik selesai */
+const whenIntro = fn => { if (window.__introDone && window.__introDone.then) window.__introDone.then(fn); else fn(); };
 
 /* Motion (motion.dev) dimuat terpisah supaya kalau CDN-nya diblokir,
    grafik, detektor sentimen, dan panel detail tetap jalan. */
@@ -1278,6 +1658,7 @@ if (typeof Lenis !== 'undefined' && !reduce) {
     touchMultiplier: 1.6
   });
   window.__lenis = lenis;
+  if (window.__introRunning) lenis.stop();   /* intro sedang jalan: tahan scroll */
 
   /* ScrollTrigger harus ikut posisi Lenis, bukan posisi window */
   if (hasG) {
@@ -1319,11 +1700,13 @@ function splitWords(el) {
 }
 
 if (hasG && !reduce) {
-  /* hero: muncul saat halaman siap */
+  /* hero: muncul setelah intro sinematik selesai */
   const heroWords = splitWords($('.hero h1'));
   gsap.set(heroWords, { yPercent: 115 });
-  gsap.to(heroWords, {
-    yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.055, delay: 0.15
+  whenIntro(() => {
+    gsap.to(heroWords, {
+      yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.055, delay: 0.15
+    });
   });
 
   /* judul bagian: muncul per kata saat masuk layar */
@@ -1352,7 +1735,9 @@ if (hasG && !reduce) {
   /* kartu grafik: masuk lewat opacity saja, parallax memakai y.
      Kalau keduanya memakai y, dua tween akan saling menarik. */
   if ($('.chart-card')) {
-    gsap.from('.chart-card', { opacity: 0, duration: 1.1, ease: 'power2.out', delay: 0.45 });
+    whenIntro(() => {
+      gsap.from('.chart-card', { opacity: 0, duration: 1.1, ease: 'power2.out', delay: 0.45 });
+    });
     gsap.to('.chart-card', {
       y: -34, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
@@ -1425,18 +1810,20 @@ if (M && !reduce) {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target;
-      const raw = el.dataset.count;
-      const target = parseFloat(raw);
-      const dec = (raw.split('.')[1] || '').length;
-      const t0 = performance.now(), dur = 1300;
-      if (reduce) { el.textContent = target.toFixed(dec).replace('.', ','); io.unobserve(el); return; }
-      (function step(now) {
-        const p = clamp((now - t0) / dur, 0, 1);
-        const k = 1 - Math.pow(1 - p, 3);
-        el.textContent = (target * k).toFixed(dec).replace('.', ',');
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
       io.unobserve(el);
+      whenIntro(() => {
+        const raw = el.dataset.count;
+        const target = parseFloat(raw);
+        const dec = (raw.split('.')[1] || '').length;
+        const t0 = performance.now(), dur = 1300;
+        if (reduce) { el.textContent = target.toFixed(dec).replace('.', ','); return; }
+        (function step(now) {
+          const p = clamp((now - t0) / dur, 0, 1);
+          const k = 1 - Math.pow(1 - p, 3);
+          el.textContent = (target * k).toFixed(dec).replace('.', ',');
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
     });
   }, { threshold: 0.4 });
   els.forEach(el => io.observe(el));
@@ -1451,7 +1838,7 @@ if (M && !reduce) {
   const roles = ['Data Analyst', 'Data Scientist', 'Business Analyst', 'Forecasting & Time Series'];
   if (reduce) { el.textContent = roles[0]; return; }
   let ri = 0, ci = 0, del = false;
-  (function tick() {
+  function tick() {
     const w = roles[ri];
     el.textContent = w.slice(0, ci);
     if (!del) {
@@ -1461,7 +1848,8 @@ if (M && !reduce) {
       if (ci > 0) { ci--; setTimeout(tick, 26); }
       else { del = false; ri = (ri + 1) % roles.length; setTimeout(tick, 300); }
     }
-  })();
+  }
+  whenIntro(tick);
 })();
 
 /* ============================================================
