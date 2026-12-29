@@ -580,6 +580,7 @@ footer{
 .dt{
   position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
   padding:24px;opacity:0;pointer-events:none;transition:opacity .3s;
+  font-family:var(--sans);font-size:16px;letter-spacing:normal;text-transform:none;color:var(--txt);
 }
 .dt.open{opacity:1;pointer-events:auto}
 .dt::before{content:"";position:absolute;inset:0;background:rgba(4,4,6,.82);backdrop-filter:blur(6px)}
@@ -596,9 +597,10 @@ footer{
   transition:color .25s,background .25s;
 }
 .dt-close:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+.dt-close:focus-visible{outline:1px solid rgba(255,75,58,.65);outline-offset:2px}
 .dt-when{
   font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--red);margin-bottom:12px;
+  color:var(--red);margin-bottom:12px;padding-right:34px;
 }
 .dt-panel h3{
   font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.16;
@@ -614,6 +616,34 @@ footer{
 .dt-block ul{margin:0;padding-left:16px}
 .dt-block li{font-size:13.5px;line-height:1.66;color:var(--dim);margin-bottom:7px}
 .dt-block li::marker{color:var(--red)}
+.dt-proc{margin:0 0 26px}
+.dt-proc h5{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim-2);margin:0 0 14px;font-weight:400;
+}
+.dt-steps{list-style:none;margin:0;padding:0}
+.dt-steps li{
+  position:relative;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start;
+  padding-bottom:16px;
+}
+.dt-steps li:last-child{padding-bottom:0}
+.dt-steps li::before{
+  content:"";position:absolute;left:14.5px;top:31px;bottom:1px;width:1px;
+  background:linear-gradient(var(--line-2),var(--line));
+}
+.dt-steps li:last-child::before{display:none}
+.dt-steps .n{
+  position:relative;z-index:1;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(255,75,58,.5);
+  background:var(--surf);color:var(--red);
+  font-family:var(--mono);font-size:10px;letter-spacing:.02em;
+  box-shadow:0 0 0 4px var(--surf);
+  transition:background .25s,border-color .25s,color .25s;
+}
+.dt-steps li:hover .n{background:var(--red-2);border-color:var(--red-2);color:#fff}
+.dt-steps .t{font-size:13.5px;line-height:1.6;color:var(--txt-2);padding-top:5px}
+.dt.open .dt-steps li{animation:dt-step .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.1s + var(--i) * 70ms)}
+@keyframes dt-step{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .dt-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
 .dt-gal:empty{display:none}
 /* label "Documentation" hanya tampil kalau ada foto yang benar-benar termuat.
@@ -2351,6 +2381,7 @@ try {
       title:'S1 Statistika, Universitas Sebelas Maret',
       where:'Surakarta &middot; IPK 3,64 / 4,00 &middot; cumlaude &middot; lulus 2026',
       intro:'Sarjana Statistika di UNS dengan IPK 3,64 dari 4,00 dan predikat cumlaude. Fokus yang paling saya tekuni: pemodelan statistik dan penerapannya untuk peramalan.',
+      process:['Teori peluang dan inferensia statistik', 'Pemodelan statistik dan peramalan deret waktu', 'Pengolahan data dengan Python, R, SQL, SPSS, dan Minitab', 'Diterapkan lewat asisten dosen dan web peramalan bandara'],
       blocks:[
         {h:'Yang saya dalami', items:[
           'Teori peluang dan inferensia statistik sebagai dasar mengambil kesimpulan dari data sampel.',
@@ -2370,6 +2401,7 @@ try {
       title:'SMA Negeri 1 Unggul Bukittinggi',
       where:'Jurusan IPA &middot; Bukittinggi, Sumatera Barat',
       intro:'Jurusan IPA di SMA Negeri 1 Unggul Bukittinggi, Sumatera Barat. Di sini fondasi matematika saya terbentuk.',
+      process:['Fondasi matematika di jurusan IPA', 'Aktif di Sinematografi Landbouw', 'Belajar bercerita lewat gambar bergerak', 'Dibawa ke statistika di bangku kuliah'],
       blocks:[
         {h:'Jejak yang masih terpakai', items:[
           'Jurusan IPA memberi dasar matematika yang kemudian saya bawa ke statistika.',
@@ -2383,6 +2415,7 @@ try {
       title:'PT Solusi 247',
       where:'Divisi Business Development &middot; 2025',
       intro:'Magang di divisi Business Development, bagian yang bersinggungan langsung dengan data klien dan angka penjualan.',
+      process:['Kumpulkan rilis berita makro-mikro AS dan data harga aset', 'Bersihkan dan susun deret waktu multi-aset', 'Jalankan regresi data panel: berita ke saham, Bitcoin, dan emas', 'Terjemahkan temuan jadi insight bisnis'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Mengolah data klien dan data penjualan untuk mendukung penyusunan strategi.',
@@ -2400,6 +2433,7 @@ try {
       title:'Internship: Apron Movement Control',
       where:'PT Angkasa Pura Indonesia (InJourney) &middot; Yogyakarta International Airport &middot; Dept. Operasional Airside',
       intro:'Apron Movement Control (AMC) adalah unit yang mengawasi pergerakan di apron, area tempat pesawat parkir, diisi bahan bakar, dan proses naik-turun penumpang.',
+      process:['Pantau pergerakan pesawat, kendaraan, dan personel di apron', 'Catat data penerbangan harian', 'Cek setiap aktivitas terhadap prosedur keselamatan', 'Jaga catatan operasional tetap lengkap dan akurat'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Mengawasi pergerakan pesawat, kendaraan, dan personel di area apron.',
@@ -2417,6 +2451,7 @@ try {
       title:'Asisten Dosen, UNS',
       where:'Universitas Sebelas Maret &middot; Surakarta',
       intro:'Asisten dosen untuk empat mata kuliah sekaligus, dari kalkulus sampai metode peramalan.',
+      process:['Pahami pedoman penilaian empat mata kuliah', 'Koreksi tugas, proyek, dan ujian sesuai pedoman', 'Jaga penilaian konsisten dan tepat waktu'],
       blocks:[
         {h:'Mata kuliah', items:[
           'Metode Peramalan',
@@ -2435,6 +2470,7 @@ try {
       title:'Surveyor, Media Eksplorasi Informasi',
       where:'Solo Raya, Jawa Tengah',
       intro:'Survei aspirasi masyarakat Solo Raya yang hasilnya menjadi masukan bagi Kepala Daerah.',
+      process:['Rancang instrumen survei aspirasi', 'Wawancarai warga Solo Raya langsung di lapangan', 'Rekap hasil survei', 'Jadikan masukan bagi calon kepala daerah'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Menjalankan survei aspirasi masyarakat di wilayah Solo Raya.',
@@ -2452,6 +2488,7 @@ try {
       title:'BEM FMIPA UNS',
       where:'Staf Media &amp; Branding &middot; Surakarta',
       intro:'Badan Eksekutif Mahasiswa FMIPA UNS, saya di bagian Media &amp; Branding.',
+      process:['Rencanakan kebutuhan media dan branding tiap program', 'Produksi konten untuk media sosial', 'Jaga identitas visual dan pesan tetap konsisten', 'Publikasikan sepanjang rangkaian program'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Membuat, merancang, dan mengelola konten untuk sosial media BEM FMIPA UNS.',
@@ -2468,6 +2505,7 @@ try {
       title:'Sebelas Maret Statistic Fair 2023',
       where:'Staf Media &amp; Branding &middot; HIMASTA UNS',
       intro:'Kompetisi statistika berskala nasional yang diselenggarakan HIMASTA UNS.',
+      process:['Petakan kebutuhan media dan branding rangkaian acara', 'Siapkan materi publikasi untuk peserta lintas kampus', 'Jaga identitas visual tetap konsisten di skala nasional'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Menangani kebutuhan media dan branding selama rangkaian acara.',
@@ -2484,6 +2522,7 @@ try {
       title:'PKKMB FMIPA UNS 2023',
       where:'Koordinator Media &middot; Surakarta',
       intro:'Pengenalan Kehidupan Kampus bagi Mahasiswa Baru FMIPA UNS 2023, saya memimpin tim media.',
+      process:['Bagi kerja tim media', 'Susun jadwal terbit konten', 'Koordinasi publikasi, dekorasi, dan dokumentasi', 'Jalankan alur media sepanjang rangkaian orientasi'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Mengoordinasikan publikasi, dekorasi, dan dokumentasi seluruh rangkaian acara.',
@@ -2500,6 +2539,7 @@ try {
       title:'Envilm Production',
       where:'Crew &middot; Surakarta',
       intro:'Organisasi yang bergerak di produksi perfilman, beranggotakan dominan mahasiswa FMIPA UNS. Berawal dari ekstrakurikuler Sinematografi saat SMA.',
+      process:['Gabung kru produksi film mahasiswa', 'Ikuti alur produksi di lokasi', 'Edit rekaman dengan Premiere Pro dan CapCut'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Terlibat dalam produksi film mahasiswa sebagai bagian dari kru.'
@@ -2515,6 +2555,7 @@ try {
       title:'UNS Fintech Center',
       where:'Surakarta &middot; pusat riset fintech dan inklusi keuangan UNS',
       intro:'Project Assistant untuk proyek riset fintech dan inklusi keuangan. Peran saya ada di dua ujung sekaligus: menjalankan survei di lapangan, lalu mengolah datanya sampai jadi laporan.',
+      process:['Siapkan deployment survei dan koordinasi responden', 'Kumpulkan data riset fintech dan inklusi keuangan', 'Bersihkan, olah, dan analisis dataset survei', 'Susun laporan riset terstruktur bersama peneliti'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Menyiapkan deployment survei, mengoordinasikan responden, dan mengumpulkan data untuk proyek fintech serta inklusi keuangan.',
@@ -2534,6 +2575,7 @@ try {
       title:'Survei Kepuasan Stakeholder OJK 2026',
       where:'Otoritas Jasa Keuangan (OJK) &middot; Tim Pengolahan &amp; Analisis Data',
       intro:'Survei kepuasan pemangku kepentingan Otoritas Jasa Keuangan, salah satu survei tahunan yang menjadi dasar evaluasi kinerja lembaga.',
+      process:['Bersihkan dan validasi dataset survei skala besar', 'Tata data agar konsisten', 'Analisis statistik dan deskriptif', 'Siapkan bahan laporan evaluasi pemangku kepentingan OJK'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Membersihkan, memvalidasi, dan menata dataset survei skala besar agar akurat dan konsisten.',
@@ -2551,6 +2593,7 @@ try {
       title:'Survei Kepercayaan Deposan (SKD) LPS &mdash; Q4 2026',
       where:'Lembaga Penjamin Simpanan (LPS) &middot; Jawa Tengah &amp; DIY',
       intro:'Gelombang keempat 2026 dari Survei Kepercayaan Deposan, survei yang mengukur keyakinan masyarakat terhadap simpanan mereka di bank.',
+      process:['Rekrut dan saring responden deposan', 'Wawancarai responden di Jawa Tengah dan Yogyakarta', 'Validasi kiriman lapangan sebelum masuk dataset', 'Penuhi target kuota dan kualitas bersama tim peneliti'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Merekrut, menyaring, dan mewawancarai responden deposan di Jawa Tengah dan Yogyakarta.',
@@ -2568,6 +2611,7 @@ try {
       title:'Survei Kepercayaan Deposan (SKD) LPS &mdash; Q3 2026',
       where:'Lembaga Penjamin Simpanan (LPS) &middot; Jawa Tengah &amp; DIY',
       intro:'Gelombang ketiga 2026 dari Survei Kepercayaan Deposan LPS, dikerjakan di Jawa Tengah dan DIY.',
+      process:['Koordinasi penjangkauan responden di dua provinsi', 'Saring responden dan validasi data di lapangan', 'Jaga integritas dataset', 'Penuhi target sampel tiap wilayah sesuai jadwal'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Mengoordinasikan penjangkauan responden dan pengumpulan data terstruktur di dua provinsi.',
@@ -2585,6 +2629,7 @@ try {
       title:'Survei Layanan Keuangan Haji BPKH 2026',
       where:'Badan Pengelola Keuangan Haji (BPKH) &middot; Embarkasi Pondok Gede, Jakarta',
       intro:'Survei layanan keuangan haji yang dikerjakan langsung di Embarkasi Pondok Gede, tempat calon jemaah haji berkumpul sebelum berangkat.',
+      process:['Saring dan wawancarai calon jemaah haji di lokasi', 'Kumpulkan data survei offline di Embarkasi Pondok Gede', 'Bersihkan, olah, dan analisis dataset', 'Susun insight untuk perbaikan layanan'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Menyaring dan mewawancarai calon jemaah haji untuk mengumpulkan data survei offline berkualitas.',
@@ -2602,6 +2647,7 @@ try {
       title:'Survei Kepuasan Stakeholder OJK 2025',
       where:'Otoritas Jasa Keuangan (OJK)',
       intro:'Edisi 2025 dari survei kepuasan pemangku kepentingan OJK, dikerjakan secara digital.',
+      process:['Sebarkan survei digital ke responden di wilayah riset', 'Saring responden dan lacak kiriman', 'Validasi jawaban untuk akurasi dan kelengkapan', 'Penuhi target respons bersama tim peneliti'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Mengoordinasikan penjangkauan dan menyebarkan survei digital ke responden di wilayah penelitian.',
@@ -2619,6 +2665,7 @@ try {
       title:'Siap Siaga Bencana (SSB)',
       where:'Surakarta',
       intro:'Unit kesiapsiagaan bencana tingkat fakultas, bertugas menyiapkan kebutuhan operasional saat kegiatan dan simulasi.',
+      process:['Siapkan perlengkapan logistik untuk simulasi dan acara', 'Catat stok sebelum dan sesudah kegiatan', 'Jaga barang tersedia dan dalam kondisi baik'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Menyiapkan dan mendata perlengkapan logistik untuk kegiatan serta simulasi kebencanaan.',
@@ -2635,6 +2682,7 @@ try {
       title:'Gebyar Seni Statistika',
       where:'Surakarta',
       intro:'Pentas seni tahunan mahasiswa Statistika UNS. Ini kepanitiaan pertama saya di bangku kuliah.',
+      process:['Petakan kebutuhan media dan publikasi acara', 'Siapkan materi visual untuk rangkaian acara', 'Koordinasi kebutuhan media lintas kepanitiaan'],
       blocks:[
         {h:'Yang saya kerjakan', items:[
           'Mengoordinasikan kebutuhan media dan publikasi acara.',
@@ -2659,6 +2707,13 @@ try {
     $('#dtTitle').innerHTML = d.title;
     $('#dtWhere').innerHTML = d.where;
     let body = '<p class="dt-intro">' + d.intro + '</p>';
+    if(d.process && d.process.length){
+      body += '<div class="dt-proc"><h5>Proses kerja</h5><ol class="dt-steps">'
+            + d.process.map(function(s, i){
+                return '<li style="--i:' + i + '"><span class="n">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="t">' + s + '</span></li>';
+              }).join('')
+            + '</ol></div>';
+    }
     d.blocks.forEach(function(b){
       body += '<div class="dt-block"><h5>' + b.h + '</h5><ul>'
             + b.items.map(function(i){ return '<li>' + i + '</li>'; }).join('')
