@@ -586,6 +586,7 @@ footer{
 .dt::before{content:"";position:absolute;inset:0;background:rgba(4,4,6,.82);backdrop-filter:blur(6px)}
 .dt-panel{
   position:relative;width:100%;max-width:640px;max-height:86vh;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;
   background:var(--surf);border:1px solid var(--line-2);border-radius:3px;
   padding:38px 36px 34px;transform:translateY(14px) scale(.99);
   transition:transform .4s var(--ease);
@@ -1467,7 +1468,7 @@ footer{
 </footer>
 
 <div class="dt" id="dt" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dtTitle">
-  <div class="dt-panel">
+  <div class="dt-panel" data-lenis-prevent>
     <button class="dt-close" id="dtClose" aria-label="Tutup detail">&times;</button>
     <div class="dt-when" id="dtWhen"></div>
     <h3 id="dtTitle"></h3>
